@@ -1,0 +1,7 @@
+{
+  "name": "three",
+  "version": "0.160.1",
+  "source": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js",
+  "license": "MIT",
+  "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+}

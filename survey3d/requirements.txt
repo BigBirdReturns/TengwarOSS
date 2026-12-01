@@ -1,0 +1,7 @@
+pycolmap==3.13.0
+opencv-python-headless==4.11.0.86
+numpy==2.2.6
+scipy==1.15.3
+Pillow==11.2.1
+trimesh==5.2.2
+embreex==4.4.0.post1

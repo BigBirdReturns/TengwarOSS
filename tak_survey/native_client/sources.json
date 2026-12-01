@@ -1,0 +1,52 @@
+{
+  "schema": "civilian-native-client-sources-v1",
+  "atak_release": {
+    "url": "https://github.com/TAK-Product-Center/atak-civ/releases/tag/5.5.1.8",
+    "archive_url": "https://github.com/TAK-Product-Center/atak-civ/releases/download/5.5.1.8/ATAK-CIV-5.5.1.8-SDK.zip",
+    "archive_sha256": "c92139d4600f6684fcf9b640fc0fb67a6105940e9bdc2e578ae26f08f477bf56",
+    "apk_member": "ATAK-CIV-5.5.1.8-SDK/atak.apk",
+    "apk_sha256": "cbb51757d8adaa5c24186d17153472c7a6df40f3c923aa9b5d8f3c69f748d007"
+  },
+  "android": [
+    {
+      "path": "emulator",
+      "display_name": "Android Emulator",
+      "url": "https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip",
+      "size": 350068887,
+      "upstream_sha1": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+      "revision": "37.3.10",
+      "sha256": "a4405349d8a9c52136ab7861e5331dc40e85574bd91cb8889a298a2ff4c52e26"
+    },
+    {
+      "path": "platform-tools",
+      "display_name": "Android SDK Platform-Tools",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+      "size": 9571024,
+      "upstream_sha1": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+      "revision": "37.0.3",
+      "sha256": "214548146cadb2ca3508143d8a1d4be4c59de5bb837253e3ede89ed74cf450d1"
+    },
+    {
+      "path": "system-images;android-30;default;x86_64",
+      "display_name": "Intel x86_64 Atom System Image",
+      "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-30_r11.zip",
+      "size": 676379777,
+      "upstream_sha1": "5e4de3946d46f88856c35efcc4d797b381456347",
+      "revision": "11",
+      "sha256": "8d591034a4244a920d7a3ec274bb1734dd6474a3d8c11d0fce902010db3a13aa"
+    }
+  ],
+  "documentation": [
+    "https://developer.android.com/studio/run/emulator-commandline",
+    "https://developer.android.com/studio/run/emulator-acceleration",
+    "https://github.com/TAK-Product-Center/atak-civ/blob/5.5.1.8/atak/ATAK/app/src/main/java/com/atakmap/android/importfiles/sort/ImportCotSort.java"
+  ],
+  "licence_gate": {
+    "title": "TAK SOFTWARE LICENSE AGREEMENT",
+    "native_text_sha256": "8f4bc89fb8c343b3366e55a0a76cb6d7ffe4ff6452f6475178812a33a44481a2",
+    "terms_accepted_automatically_once": true,
+    "local_app_state_restored_to_unaccepted": true,
+    "native_import_unattempted": true
+  },
+  "vendor_apk_sdk_and_images_redistributed": false
+}

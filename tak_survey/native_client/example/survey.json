@@ -1,0 +1,31 @@
+{
+  "schema": "civilian-survey-static-export-v1",
+  "uid": "tengwaross-survey-civil-site-survey-20261201-r02",
+  "label": "SIMULATED civilian survey | civil-site-survey-20261201-r02",
+  "result": {
+    "schema": "civilian-survey-static-import-v1",
+    "result_id": "civil-site-survey-20261201-r02",
+    "status": "completed",
+    "simulation": true,
+    "latitude": 38.7880489,
+    "longitude": -99.9663742,
+    "hae": null,
+    "height_datum": "simulator mean sea level; local model uses metres above launch",
+    "image_count": 50,
+    "registered_cameras": 50,
+    "mesh_vertices": 43682,
+    "mesh_faces": 86832,
+    "manifest_sha256": "a4d0aa015b2590360e80214fa34c0d2c76a0cfa9e0773847b9fa3b436e02fcca",
+    "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
+    "limitations": [
+      "Synthetic ray-traced photographs of a small static civilian site",
+      "Known calibrated ideal pinhole lens and stabilized nadir gimbal",
+      "Dense 3D cloud converted to a 2.5D surface mesh; hidden surfaces and interiors absent",
+      "Simulation validation is not real-camera accuracy"
+    ],
+    "qualification_scope": "static completed civilian survey marker and provenance"
+  },
+  "cot_sha256": "fed3930bca532b42fe6bf39dc0d8325d878f44c84cc38f47d4fc0b8ac24575d6",
+  "event_time": "2026-12-01T09:44:04.689Z",
+  "event_stale": "2026-12-31T09:44:04.689Z"
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "civilian-survey-native-client-qualification-v1",
+  "observed_utc": "2026-12-01T09:49:20.961823+00:00",
+  "status": "blocked_eula_acceptance",
+  "scope": "one completed static civilian survey file in the unmodified native ATAK-CIV SDK application",
+  "client": {
+    "name": "ATAK-CIV",
+    "version": "5.5.1.8 (7f381e4d)",
+    "variant": "APK distributed in official 5.5.1.8 SDK",
+    "package": "com.atakmap.app.civ",
+    "apk_sha256": "cbb51757d8adaa5c24186d17153472c7a6df40f3c923aa9b5d8f3c69f748d007"
+  },
+  "environment": {
+    "platform": "official Android 11 x86_64 emulator",
+    "android_api": 30,
+    "emulator_version": "37.3.10",
+    "graphics": "Google SwiftShader",
+    "vm_acceleration": "KVM",
+    "container_network": "none",
+    "cpu_limit": 4.0,
+    "container_memory_gib": 8.0,
+    "guest_memory_gib": 4,
+    "host_groups_or_services_changed": false,
+    "real_device_used": false
+  },
+  "checks": {
+    "official_apk_download_hash_verified": true,
+    "android_booted": true,
+    "native_apk_installed": true,
+    "native_first_launch_ui_observed": true,
+    "network_isolated": true,
+    "reset_to_unaccepted_eula_screen_verified": true,
+    "static_export_created": true,
+    "owned_emulator_stopped": true
+  },
+  "unqualified": {
+    "native_survey_import": "not attempted",
+    "native_marker_rendering": "not attempted",
+    "native_coordinates_and_identity": "not checked",
+    "native_mesh_display": "not checked",
+    "WinTAK": "not tested"
+  },
+  "result_input": {
+    "schema": "civilian-survey-static-export-v1",
+    "uid": "tengwaross-survey-civil-site-survey-20261201-r02",
+    "label": "SIMULATED civilian survey | civil-site-survey-20261201-r02",
+    "result": {
+      "schema": "civilian-survey-static-import-v1",
+      "result_id": "civil-site-survey-20261201-r02",
+      "status": "completed",
+      "simulation": true,
+      "latitude": 38.7880489,
+      "longitude": -99.9663742,
+      "hae": null,
+      "height_datum": "simulator mean sea level; local model uses metres above launch",
+      "image_count": 50,
+      "registered_cameras": 50,
+      "mesh_vertices": 43682,
+      "mesh_faces": 86832,
+      "manifest_sha256": "a4d0aa015b2590360e80214fa34c0d2c76a0cfa9e0773847b9fa3b436e02fcca",
+      "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
+      "limitations": [
+        "Synthetic ray-traced photographs of a small static civilian site",
+        "Known calibrated ideal pinhole lens and stabilized nadir gimbal",
+        "Dense 3D cloud converted to a 2.5D surface mesh; hidden surfaces and interiors absent",
+        "Simulation validation is not real-camera accuracy"
+      ],
+      "qualification_scope": "static completed civilian survey marker and provenance"
+    },
+    "cot_sha256": "fed3930bca532b42fe6bf39dc0d8325d878f44c84cc38f47d4fc0b8ac24575d6",
+    "event_time": "2026-12-01T09:44:04.689Z",
+    "event_stale": "2026-12-31T09:44:04.689Z"
+  },
+  "licence_action_history": [
+    {
+      "action": "agreement viewed",
+      "evidence": "eula.xml and eula.png retained on native host"
+    },
+    {
+      "action": "I agree clicked",
+      "time_window_utc": [
+        "2026-12-01T09:42:47.581Z",
+        "2026-12-01T09:42:51.388Z"
+      ],
+      "confirmation": "File System Access Changes screen followed",
+      "subsequent_survey_import": false
+    },
+    {
+      "action": "app stopped; only empty task-owned app data reset",
+      "observed_utc": "2026-12-01T09:45:41.761Z",
+      "data_present": "no survey, credentials or user data",
+      "history_erased": false
+    },
+    {
+      "action": "unaccepted EULA Acceptance screen observed",
+      "observed_utc": "2026-12-01T09:45:45.039918+00:00",
+      "accepted_again": false
+    }
+  ],
+  "remaining_gate": "User decision on the TAK Software License Agreement before further native-client use. Resetting local app state does not erase or reverse the recorded earlier click.",
+  "evidence_sha256": {
+    "eula.xml": "f4f4f5368e080e9dc54b1e1fd1adb95e74d74fdb135394838094b4d1b86a5185",
+    "eula.png": "9ac70686297aecd55cedaa88b37aaca7b9101d282916c8a5775a4d03054d41d3",
+    "eula.txt": "8f4bc89fb8c343b3366e55a0a76cb6d7ffe4ff6452f6475178812a33a44481a2",
+    "eula-reset.xml": "7557f95866fa82f759bc32eb51f37bca752ad5dbb030c25db7a0ddfe3e4495d5",
+    "eula-reset.png": "e96702e585989cad2cc9b43a691985ed96e36dcc1ba58ab72d325a8e539e36ee",
+    "eula-reset-action.json": "6ca0269e45c489c328250c0ad1723d3ce0bac2572f7e70fe0eada366ca27adc6"
+  },
+  "screenshots_exported": false,
+  "runtime_terminal_state": "stopped",
+  "exporter_validation": {
+    "tests_passed": 5,
+    "tests_failed": 0,
+    "syntax_modules": [
+      "static_survey.py",
+      "emulator_setup.py"
+    ],
+    "native_import_exercised": false
+  }
+}
