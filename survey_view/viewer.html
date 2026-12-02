@@ -10,24 +10,158 @@ aside{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto}
 
 select,input,textarea{font:inherit;background:#0b1720;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px;width:100%}label.field{display:block;font-size:10px;color:var(--muted);margin:9px 0 4px}textarea{resize:vertical;min-height:68px}button:disabled{opacity:.48;cursor:default}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row button{font-size:11px;padding:6px 8px}.layerrow{display:grid;grid-template-columns:18px minmax(0,1fr) 45px;align-items:center;gap:6px;margin-bottom:6px}.layerrow input{width:15px;margin:0}.layerrow button{text-align:left;font-size:11px;overflow-wrap:anywhere;padding:7px}.layerrow button.active{border-color:var(--teal);color:var(--teal)}.layerrow .kind{font-size:9px;color:var(--muted);text-align:right}.sync{font-size:10px;color:var(--teal);margin:8px 0}.sync.warn{color:var(--amber)}#message{min-height:17px;font-size:11px;color:var(--amber);margin:8px 0 0}.noteitem{display:block;text-align:left;width:100%;margin:5px 0;font-size:11px}.noteitem.selected{border-color:var(--amber)}.noteitem small{display:block;color:var(--muted);font-size:9px}.fieldnote{font-size:10px;color:var(--muted);margin:5px 0 8px}#noteEditor[hidden]{display:none}#rebaseNote{color:var(--amber)}#xrStatus{font-size:10px;color:var(--muted);margin:7px 0 0}.toolbar{right:12px;max-width:850px}.notice{top:104px}.identity{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;overflow-wrap:anywhere}#accuracyLabel{max-width:220px}.metricbar .metric:last-of-type{min-width:150px}.status{max-width:300px}.layercaption{font-size:10px;color:var(--muted);margin-bottom:8px}#sourceScope{white-space:pre-line;margin-top:7px}.annotation-counter{color:var(--muted);font-size:10px}.section details summary{cursor:pointer;color:#dbe8ec;font-size:12px}.section details .metadata{margin-top:10px}
 @media(max-width:740px){aside{display:block}.workspace{height:650px}.toolbar{gap:4px}.toolbar button{font-size:10px;padding:6px}.metricbar .metric:last-of-type{min-width:130px}#accuracyLabel{max-width:160px}}
+
+[hidden]{display:none!important}
+.header-tools{display:flex;gap:14px;align-items:center}
+.mode-picker{display:flex;gap:3px;border:1px solid var(--line);border-radius:7px;padding:3px;background:#0a151d}
+.mode-picker button{background:transparent;border-color:transparent;font-size:11px;padding:6px 9px;white-space:nowrap}
+.mode-picker button[aria-pressed=true]{border-color:#366856;background:#18352d}
+.layout.live-active{grid-template-columns:minmax(0,1fr) minmax(340px,390px)}
+#livePanel h2{margin-bottom:7px}
+.live-status-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.live-status{display:flex;gap:7px;align-items:center;color:var(--teal);font-size:11px}
+.live-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.live-status[data-state=offline],.live-status[data-state=auth]{color:var(--amber)}
+.live-status[data-state=connecting]{color:var(--muted)}
+.live-sub{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+.live-sub strong{color:var(--ink);font-weight:500}
+.live-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-section-title span{font-size:10px;color:var(--muted)}
+.live-image-wrap{position:relative;aspect-ratio:16/9;background:#0b1620;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-top:8px}
+#liveImage{display:block;width:100%;height:100%;object-fit:contain}
+.live-image-status{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;background:#09121ada;color:var(--muted);font-size:11px}
+.live-image-info{display:grid;gap:3px;margin-top:8px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+#liveFrameLabel{font-weight:600;color:var(--ink)}
+#liveReading{color:var(--teal)}
+.live-examples{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 8px}
+.live-examples button{padding:4px 6px;font-size:10px}
+.live-list{display:grid;gap:6px;max-height:220px;overflow:auto}
+.live-list:empty{display:none}
+.live-entry{display:grid;gap:2px;text-align:left;background:#0e1b24;padding:7px 8px;border:1px solid var(--line);border-radius:6px;font-size:11px;overflow-wrap:anywhere}
+button.live-entry{width:100%}
+.live-entry span,.live-entry time{font-size:10px;color:var(--muted);font-weight:400}
+.live-entry[aria-pressed=true]{border-color:#508574}
+.live-entry strong{font-weight:600}
+.live-card{border:1px solid #3b665c;background:#142922;border-radius:6px;margin-top:9px;padding:9px;font-size:11px}
+.live-card p{margin:0 0 6px;line-height:1.5}
+#liveFeedback{min-height:17px;margin:6px 0 0}
+#liveFeedback[data-error=true]{color:var(--amber)}
+#liveActivityDetails,#liveRecordDetails,#liveSharedRecordings{margin-top:8px}
+#liveRecordDetails .row{margin-top:6px}
+#liveRecordingPlayback,#liveSharedPlayback{display:block;width:100%;margin-top:8px;background:#0b1620;border-radius:6px}
+.live-record-links{display:flex;flex-wrap:wrap;gap:6px}
+.live-record-links a{display:inline-block;margin-top:5px;color:var(--teal);font-size:11px}
+#liveRecordingList{margin-top:6px}
+#liveShareStatus:empty,#liveSharedPlaybackStatus:empty{display:none}
+#liveObservations:not(:empty),#liveVehicles:not(:empty){margin-top:6px}
+#liveAreaSummary{font-size:17px}
+#liveSummary{white-space:pre-line}
+#photoCameraSource{margin-bottom:0}
+.live-strip{display:grid;gap:7px;padding:10px 14px 13px;background:#101e28;border-top:1px solid var(--line)}
+.live-strip-head,.live-strip-controls{display:flex;align-items:center;gap:7px}
+.live-strip-head{justify-content:space-between;font-size:11px;color:var(--muted)}
+.live-strip-head strong{color:var(--ink);font-size:12px;font-weight:550}
+.live-strip-controls button{font-size:11px;white-space:nowrap;padding:5px 8px}
+.live-strip-controls input{min-width:45px;padding:0;accent-color:var(--teal)}
+.live-strip-controls #liveFollow{margin-left:auto}
+.live-hud{pointer-events:none;position:absolute;bottom:74px;left:13px;max-width:min(380px,calc(100% - 26px));padding:8px 10px;border:1px solid #41665f;border-radius:6px;background:#102121eb;z-index:2;font-size:11px;color:#d5e9e2}
+.live-hud strong{display:block;font-size:12px;color:var(--ink);letter-spacing:.1px;margin-bottom:3px}
+.live-legend{display:flex;gap:11px;flex-wrap:wrap;padding-top:5px;color:#bacdcd;font-size:10px}
+.live-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.live-legend i.sensor{background:#58d5b5}.live-legend i.finding{background:#ffc984}.live-legend i.protocol{background:#9ea8ff}
+#liveAuth{padding:14px;background:#132530;border:1px solid #46665e;border-radius:7px;z-index:3;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 30px))}
+#liveAuth button{margin-top:8px}
+#liveFocus[hidden]{display:none}
+@media(max-width:920px){.layout.live-active{grid-template-columns:minmax(0,1fr) minmax(305px,340px)}}
+@media(max-width:740px){.header-tools{gap:6px;align-items:flex-end;flex-direction:column}.mode-picker button{padding:4px 6px}.layout.live-active .workspace{height:550px}.live-hud{bottom:73px}.live-strip{padding-inline:8px}.live-strip-controls{gap:4px}.live-strip-controls button{font-size:10px;padding:4px 5px}}
+@media(max-width:350px){.live-strip-controls #liveBack,.live-strip-controls #liveNext{display:none}}
+
 </style></head><body>
-<header><div><div class="eyebrow">TengwarOSS / Camera survey</div><h1>Survey workspace</h1><div class="sub" id="subtitle">Overlapping photographs reconstructed in a geographic frame</div></div><div class="badge" id="captureBadge">SIMULATED CAMERA CAPTURE</div></header>
-<div class="metricbar"><div class="metric"><div class="value" id="imageCount">…</div><div class="label">Photographs</div></div><div class="metric"><div class="value" id="pointCount">…</div><div class="label">Surface points</div></div><div class="metric"><div class="value" id="faceCount">…</div><div class="label">Mesh faces</div></div><div class="metric"><div class="value" id="accuracy">…</div><div class="label" id="accuracyLabel">Surface error</div></div><div class="status"><strong>Image-derived geometry</strong><br>Camera positions place the reconstructed result on the map.</div></div>
-<div class="layout"><main class="workspace"><div id="view">
+<header><div><div class="eyebrow">TengwarOSS / Camera survey</div><h1 id="workspaceTitle">Survey workspace</h1><div class="sub" id="subtitle">Overlapping photographs reconstructed in a geographic frame</div></div><div class="header-tools"><div class="mode-picker" id="modePicker" aria-label="Workspace mode" hidden><button id="modeLive" aria-pressed="false">Live inspection</button><button id="modeSurvey" aria-pressed="true">Completed survey</button></div><div class="badge" id="captureBadge">SIMULATED CAMERA CAPTURE</div></div></header>
+<div class="metricbar" id="surveyMetricbar"><div class="metric"><div class="value" id="imageCount">…</div><div class="label">Photographs</div></div><div class="metric"><div class="value" id="pointCount">…</div><div class="label">Surface points</div></div><div class="metric"><div class="value" id="faceCount">…</div><div class="label">Mesh faces</div></div><div class="metric"><div class="value" id="accuracy">…</div><div class="label" id="accuracyLabel">Surface error</div></div><div class="status"><strong>Image-derived geometry</strong><br>Camera positions place the reconstructed result on the map.</div></div>
+<div class="metricbar" id="liveMetricbar" hidden><div><div class="label">Inspection area</div><div class="value" id="liveAreaSummary">Shared workspace</div></div><div class="status" id="liveSummary"></div></div>
+<div class="layout" id="workspaceLayout"><main class="workspace"><div id="view">
 <div class="toolbar"><button id="home">3D view</button><button id="top">Map view</button><span class="divider"></span><button id="surface" aria-pressed="true">Surface</button><button id="points" aria-pressed="false">Points</button><button id="cameras" aria-pressed="true">Flight + cameras</button><button id="fit">Fit survey</button><button id="addNote">Annotate surface</button><button id="xr" disabled>Check XR</button></div>
-<div class="north"><svg viewBox="0 0 20 30"><path d="M10 1L17 24L10 19L3 24Z" fill="#64d9bd"/></svg>N</div><div class="notice" id="notice"></div><div class="axis"><strong>East · North · Up</strong><br>Grid and coordinates in metres</div><div class="error" id="error"></div></div>
-<div class="instructions"><span><strong>Drag</strong> orbit · <strong>Shift + drag</strong> or right drag pan · <strong>Scroll</strong> zoom</span><span>Select a camera or photograph</span></div>
-<div class="filmhead"><span>Camera photographs</span><span id="filmcaption"></span></div><div id="film" aria-label="Survey photographs"></div></main>
-<aside>
+<div class="north"><svg viewBox="0 0 20 30"><path d="M10 1L17 24L10 19L3 24Z" fill="#64d9bd"/></svg>N</div><div class="notice" id="notice"></div><div class="axis"><strong>East · North · Up</strong><br>Grid and coordinates in metres</div><div class="error" id="error"></div><div id="liveHud" class="live-hud" hidden><strong id="liveHudTitle"></strong><span id="liveHudScope"></span><div id="liveLegend" class="live-legend"><span><i class="sensor"></i>Sensor</span><span><i class="finding"></i>Finding</span><span><i class="protocol"></i>Protocol observation</span></div></div>
+<form id="liveAuth" hidden><strong>Join shared workspace</strong><label for="liveToken" class="field">Session access token</label><input id="liveToken" type="password" autocomplete="off" required><button type="submit">Connect</button></form></div>
+<div class="instructions"><span><strong>Drag</strong> orbit · <strong>Shift + drag</strong> or right drag pan · <strong>Scroll</strong> zoom</span><span id="viewInstruction">Select a camera or photograph</span></div>
+<div class="filmhead" id="surveyFilmHead"><span>Camera photographs</span><span id="filmcaption"></span></div><div id="film" aria-label="Survey photographs"></div><div id="liveTimeline" class="live-strip" hidden>
+<div class="live-strip-head"><strong>Camera history</strong><span id="liveHistory">Waiting for frames</span></div>
+<div class="live-strip-controls"><button id="liveBack" type="button" disabled>Previous</button><button id="livePlay" type="button" disabled>Play</button><button id="liveNext" type="button" disabled>Next</button><input id="liveScrub" type="range" min="0" max="0" value="0" disabled aria-label="Camera frame history"><button id="liveFollow" type="button" aria-pressed="true" disabled>Go live</button></div>
+</div></main>
+<aside id="workspaceAside">
+<div id="surveyPanel">
 <section class="section"><h2>Completed survey layers</h2><div class="layercaption">Select a layer to focus its geographic frame.</div><div id="layers"></div>
 <div class="row"><button id="importProject">Import layer / project</button><button id="exportProject">Export project</button></div><input id="projectFile" type="file" accept=".json,application/json" hidden>
 <div class="sync" id="sync" role="status">Opening workspace…</div><div class="fieldnote" id="frameNote">Local east, north and up; each layer retains its source datum.</div><div id="message" role="status"></div><div id="xrStatus">WebXR availability depends on this browser and device.</div></section>
-<section class="section"><div class="photohead"><strong id="photoTitle">Photograph</strong><span id="photoTime"></span></div><img id="photo" alt="Selected survey photograph"><div class="detailgrid"><div><div class="label">Latitude</div><div class="dvalue" id="camLat">…</div></div><div><div class="label">Longitude</div><div class="dvalue" id="camLon">…</div></div><div><div class="label">Height above launch</div><div class="dvalue" id="camAlt">…</div></div><div><div class="label">Local east / north</div><div class="dvalue" id="camLocal">…</div></div></div></section>
+<section class="section"><div class="photohead"><strong id="photoTitle">Photograph</strong><span id="photoTime"></span></div><img id="photo" alt="Selected survey photograph"><div id="photoCameraSource" class="fieldnote" hidden></div><div class="detailgrid"><div><div class="label">Latitude</div><div class="dvalue" id="camLat">…</div></div><div><div class="label">Longitude</div><div class="dvalue" id="camLon">…</div></div><div><div class="label">Height above launch</div><div class="dvalue" id="camAlt">…</div></div><div><div class="label">Local east / north</div><div class="dvalue" id="camLocal">…</div></div></div></section>
 <section class="section"><h2>Surface annotations <span id="noteCount" class="annotation-counter"></span></h2><div id="notes"></div><div class="fieldnote" id="noteHint">Choose “Annotate surface”, then click the reconstructed mesh.</div>
 <form id="noteEditor" hidden><label class="field" for="noteLabel">Label</label><input id="noteLabel" maxlength="100" required><label class="field" for="noteText">Observation</label><textarea id="noteText" maxlength="4000"></textarea><div class="fieldnote" id="notePosition"></div><div class="row"><button type="submit" id="saveNote">Save annotation</button><button type="button" id="deleteNote">Delete</button><button type="button" id="cancelNote">Close</button><button type="button" id="rebaseNote" hidden>Use current version</button></div></form></section>
 <section class="section"><h2>Georeferenced site map</h2><canvas id="map" width="560" height="352" aria-label="Survey footprint and camera trajectory"></canvas><div class="maplegend"><span><i class="dot"></i>Model extent</span><span><i class="dot amber"></i>Selected camera</span></div><p class="small" id="origin"></p><div class="small" id="extent"></div></section>
-<section class="section"><h2>Source and measurement scope</h2><div class="method" id="method"></div><div class="metadata" id="quality" style="margin-top:12px"></div><div class="small" id="sourceScope"></div><div class="downloads"><button id="downloadModel">Model JSON</button><button id="downloadManifest">Run manifest</button></div><div class="metadata" id="identity" style="margin-top:12px"></div></section></aside></div>
+<section class="section"><h2>Source and measurement scope</h2><div class="method" id="method"></div><div class="metadata" id="quality" style="margin-top:12px"></div><div class="small" id="sourceScope"></div><div class="downloads"><button id="downloadModel">Model JSON</button><button id="downloadManifest">Run manifest</button></div><div class="metadata" id="identity" style="margin-top:12px"></div></section></div>
+<div id="livePanel" hidden>
+  <section class="section">
+    <div class="live-status-row"><span id="liveStatus" class="live-status" data-state="connecting" role="status">Connecting to shared session</span><div class="row"><button id="liveRetry" hidden>Reconnect</button></div></div>
+    <label class="field" for="liveScenario">Inspection area</label>
+    <select id="liveScenario" disabled></select>
+    <p class="live-sub" id="liveSceneScope">Live sources and activities appear here when connected to a shared simulation.</p>
+  </section>
+  <section class="section">
+    <div class="live-section-title"><h2>Camera feed</h2><span id="liveCameraCount"></span></div>
+    <label class="field" for="liveCamera">Camera source</label>
+    <select id="liveCamera" disabled></select>
+    <div class="live-image-wrap"><img id="liveImage" alt="Selected simulated camera frame" hidden><div id="liveImageStatus" class="live-image-status">Waiting for camera frames</div></div>
+    <div class="live-image-info"><span id="liveFrameLabel"></span><span id="liveReading"></span><time id="liveFrameTime"></time><span id="liveFrameProvenance"></span></div>
+    <div class="row"><button id="liveFocus" type="button" hidden>Locate in 3D</button></div>
+    <details id="liveRecordDetails"><summary>Record video</summary>
+      <div class="row"><button id="liveRecord" disabled>Start recording</button><button id="liveRecordStop" disabled>Stop recording</button></div>
+      <p class="live-sub" id="liveRecordingStatus" role="status">Record the displayed simulation frames as video.</p>
+      <video id="liveRecordingPlayback" controls playsinline hidden aria-label="Recorded simulation video"></video>
+      <div class="live-record-links"><a id="liveRecordingDownload" download hidden>Download WebM</a><a id="liveRecordingReceipt" download hidden>Download source receipt</a></div>
+      <div class="row"><button id="liveShareRecording" type="button" disabled>Share recording</button></div>
+      <p class="live-sub" id="liveShareStatus" role="status"></p>
+    </details>
+    <details id="liveSharedRecordings" hidden><summary>Shared recordings</summary>
+      <div id="liveRecordingList" class="live-list"></div>
+      <video id="liveSharedPlayback" controls playsinline hidden aria-label="Selected shared simulation video"></video>
+      <p class="live-sub" id="liveSharedPlaybackStatus" role="status"></p>
+    </details>
+  </section>
+  <section class="section">
+    <h2>Request an activity</h2>
+    <form id="liveRequest">
+      <label class="field" for="liveQuery">Describe what to inspect or find</label>
+      <textarea id="liveQuery" maxlength="500" placeholder="Check the roof for heat loss" required></textarea>
+      <div class="live-examples" id="liveExamples" aria-label="Example requests"></div>
+      <div class="row"><button id="liveSubmit" type="submit" disabled>Review request</button></div>
+    </form>
+    <p id="liveFeedback" role="status" class="live-sub"></p>
+    <div id="liveClarification" class="live-list" aria-label="Clarification choices"></div>
+    <div id="liveProposal" class="live-card" hidden><p id="liveProposalText"></p><p id="liveProposalScope" class="live-sub"></p><div class="row"><button id="liveReviewFrame" hidden>Review evidence frame</button><button id="liveCommit">Confirm activity</button><button id="liveCancel">Cancel proposal</button></div></div>
+    <div id="liveActivity" class="live-card" hidden>
+      <strong id="liveActivityTitle"></strong><p id="liveActivityPhase" role="status"></p><p id="liveActivitySource" class="live-sub"></p>
+      <div class="row"><button id="liveStopActivity">Stop inspection</button><button id="liveActivityFrame">Open completed capture</button></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="live-section-title"><h2>Shared findings</h2><span id="liveFindingCount"></span></div>
+    <div id="liveFindings" class="live-list" aria-label="Shared findings"></div>
+    <p class="live-sub" id="liveFindingsEmpty">Confirmed, image-linked findings appear here for connected operators.</p>
+    <div class="live-card" id="liveFindingDetail" hidden><p id="liveFindingDescription"></p><p id="liveFindingProvenance" class="live-sub"></p></div>
+  </section>
+  <section class="section">
+    <div class="live-section-title"><h2>Shared sensor picture</h2><span id="liveObservationCount"></span></div>
+    <div class="row"><button type="button" id="liveDemoFeeds">Load simulated sensor feeds</button></div>
+    <p class="live-sub" id="liveDemoStatus" role="status" hidden></p>
+    <div id="liveVehicles" class="live-list" aria-label="Simulated sensor platforms"></div><div id="liveObservations" class="live-list" aria-label="Shared sensor observations"></div>
+    <div class="live-card" id="liveObservationDetail" hidden><p id="liveObservationSource"></p><p id="liveObservationPosition" class="live-sub"></p></div>
+    <p class="live-sub" id="liveObservationsEmpty">Waiting for observations in this inspection area.</p>
+    <details id="liveActivityDetails"><summary>Activity history</summary><div id="liveActivities" class="live-list"></div></details>
+  </section>
+</div></aside></div>
 <script id="survey-data" type="application/json">__DATA_JSON__</script>
 <script type="module">
+__VIDEO_CAPTURE_JS__
+__LIVE_VIEW_JS__
 __WORKSPACE_JS__
 </script></body></html>

@@ -141,15 +141,17 @@ def make_layer(result, manifest_override=None, basemap=None, map_bounds=None, ma
     if basemap_data:data["basemap"]=basemap_data
     return data
 
-def build(result,output,basemap=None,map_bounds=None,map_crs=None,layers=(),manifest_override=None,project_output=None,layer_output=None):
+
+def render_project(project, output, project_output=None):
+    """Rebuild a verified portable project with the current application code."""
+    from serve_workspace import validate_project
+    validate_project(project)
     output=Path(output).resolve()
-    first=make_layer(result,manifest_override,basemap,map_bounds,map_crs)
-    bundles=[first]+[make_layer(path) for path in layers]
-    if len({layer["source"]["id"] for layer in bundles})!=len(bundles):
-        raise ValueError("Duplicate survey layer")
-    project={"schema":"survey-workspace-v1","project_id":hashlib.sha256(("survey:"+first["source"]["id"]).encode()).hexdigest()[:24],
-             "name":"Civilian survey workspace","version":0,"layers":bundles,"annotations":[]}
     template=(HERE/"viewer.html").read_text().replace("__WORKSPACE_JS__",(HERE/"workspace.js").read_text())
+    video_capture=HERE/"video_capture.js"
+    template=template.replace("__VIDEO_CAPTURE_JS__",video_capture.read_text() if video_capture.exists() else "")
+    live_view=HERE/"live_view.js"
+    template=template.replace("__LIVE_VIEW_JS__",live_view.read_text() if live_view.exists() else "")
     three=HERE/"vendor/three.module.min.js"
     module_url="data:text/javascript;base64,"+base64.b64encode(three.read_bytes()).decode()
     data_json=json.dumps(project,separators=(",",":"),ensure_ascii=False)
@@ -158,24 +160,43 @@ def build(result,output,basemap=None,map_bounds=None,map_crs=None,layers=(),mani
     atomic_text(output,text)
     project_path=Path(project_output) if project_output else output.with_suffix(".project.json")
     atomic_text(project_path,data_json)
-    if layer_output:
-        atomic_text(layer_output,json.dumps(first,separators=(",",":"),ensure_ascii=False))
-    model=json.loads(first["model_text"])
-    receipt={"schema":"survey-view-build-v2","output":output.name,"output_sha256":digest(output),"output_bytes":output.stat().st_size,
+    first=project["layers"][0]; model=json.loads(first["model_text"])
+    receipt={"schema":"survey-view-build-v3","output":output.name,"output_sha256":digest(output),"output_bytes":output.stat().st_size,
              "project":project_path.name,"project_sha256":digest(project_path),
              "model_sha256":first["source"]["model_sha256"],"manifest_sha256":first["source"]["manifest_sha256"],
              "vertices":len(model["vertices"]),"faces":len(model.get("faces",[])),"photographs":len(first["images"]),
-             "layers":[{"id":x["source"]["id"],"result_id":x["source"]["result_id"],"model_sha256":x["source"]["model_sha256"],"manifest_sha256":x["source"]["manifest_sha256"]} for x in bundles],
+             "layers":[{"id":x["source"]["id"],"result_id":x["source"]["result_id"],"model_sha256":x["source"]["model_sha256"],"manifest_sha256":x["source"]["manifest_sha256"]} for x in project["layers"]],
              "three_version":"0.160.1","three_sha256":digest(three),"offline":True,
-             "xr":"Standard immersive-vr WebXR path; physical headset qualification is separate"}
+             "live_service":"Optional Python service shares simulated inspection state and frames.",
+             "xr":"Standard immersive-vr WebXR path; qualification states the tested emulator."}
     atomic_text(output.with_suffix(".build.json"),json.dumps(receipt,indent=2))
     return receipt
 
+def build(result,output,basemap=None,map_bounds=None,map_crs=None,layers=(),manifest_override=None,project_output=None,layer_output=None):
+    first=make_layer(result,manifest_override,basemap,map_bounds,map_crs)
+    bundles=[first]+[make_layer(path) for path in layers]
+    if len({layer["source"]["id"] for layer in bundles})!=len(bundles):
+        raise ValueError("Duplicate survey layer")
+    project={"schema":"survey-workspace-v1","project_id":hashlib.sha256(("survey:"+first["source"]["id"]).encode()).hexdigest()[:24],
+             "name":"Civilian inspection workspace","version":0,"layers":bundles,"annotations":[]}
+    if layer_output:
+        atomic_text(layer_output,json.dumps(first,separators=(",",":"),ensure_ascii=False))
+    return render_project(project,output,project_output)
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--result",required=True);p.add_argument("--output");p.add_argument("--layer",action="append",default=[])
+    source=p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--result");source.add_argument("--project",help="Rebuild an existing exported project with current UI code")
+    p.add_argument("--output");p.add_argument("--layer",action="append",default=[])
     p.add_argument("--manifest",help="Reporting-only manifest override; model hashes must still match")
     p.add_argument("--project-output");p.add_argument("--layer-output")
     p.add_argument("--basemap");p.add_argument("--map-bounds");p.add_argument("--map-crs")
     a=p.parse_args()
-    print(json.dumps(build(a.result,a.output or str(Path(a.result)/"index.html"),a.basemap,a.map_bounds,a.map_crs,a.layer,a.manifest,a.project_output,a.layer_output),indent=2))
+    if a.project:
+        if not a.output:p.error("--project requires --output")
+        project=json.loads(Path(a.project).read_text(encoding="utf-8"))
+        project["layers"].extend(make_layer(path) for path in a.layer)
+        result=render_project(project,a.output,a.project_output)
+    else:
+        result=build(a.result,a.output or str(Path(a.result)/"index.html"),a.basemap,a.map_bounds,a.map_crs,a.layer,a.manifest,a.project_output,a.layer_output)
+    print(json.dumps(result,indent=2))

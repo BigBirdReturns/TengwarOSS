@@ -25,3 +25,13 @@ The synthetic renderer creates static terrain, a workshop, a shed and a concrete
 ## Optional native client
 
 ATAK-CIV and Android emulator binaries are not distributed in this archive. Their official distribution and any applicable terms remain separate from the TengwarOSS source licence. The native-client qualification record states the exact test boundary; installation alone does not establish imported or rendered survey compatibility.
+
+## Native simulation recipes
+
+The optional Docker recipes fetch PX4, ArduPilot Copter, ArduSub and ROS 2 from their official upstream repositories or container registry. They retain the upstream licence files where firmware binaries are copied between build stages. The release distributes recipes and original inspection adapters; it distributes no PX4, ArduPilot, ROS 2, Docker, Chrome, Android or ATAK binaries. The native qualification used separately installed pymavlink 2.4.50 and ROS 2 Jazzy. Those packages and their transitive dependencies retain their own terms. Rebuilding a recipe resolves operating-system packages at build time, so the recorded image identity is more specific than its release tag.
+
+Upstream sources: https://github.com/PX4/PX4-Autopilot, https://github.com/ArduPilot/ardupilot, https://github.com/ArduPilot/pymavlink, https://github.com/ros2/ros2 and https://hub.docker.com/_/ros.
+
+## Live inspection fixtures
+
+The site thermal scene, marina geometry, sonar cross-sections, generated camera frames and sample interface records are original procedural fixtures. Their positions, measurements and findings describe fictional civilian inspections. The optional Skydio reader uses the documented public demonstration endpoint and retains only listed telemetry fields. Skydio software and account access are separate; this release includes neither credentials nor a vendor SDK.

@@ -1,23 +1,35 @@
-# Release 0.1.0: civilian survey workspace
+# TengwarOSS Civilian 0.2.0
 
-This edition reconstructs and reviews completed static civilian surveys. The application includes two georeferenced survey layers, their source photograph previews, recorded camera stations, surface annotations, project exchange, local shared state and WebXR rendering from the desktop scene. The source archive contains the reconstruction and viewer tools under the MIT License, with separate third-party notices.
+This edition combines photographic surveys, live civilian inspection simulations, shared findings, recorded camera evidence and bounded sensor interfaces in one persistent application. The public source continues from the 0.1.0 civilian snapshot. The earlier tag, release assets and native ATAK qualification retain their original identities.
 
-## What changed
+## Delivered behavior
 
-The workspace now imports completed layers, preserves their model and manifest identities, anchors annotations to a selected surface, and exports a complete portable project. Offline tabs use one transactional version check; shared clients use explicit expected versions and retain a conflicting draft until the user refreshes and retries. Persistent shared state survives a server restart.
+The same Three.js workspace displays three completed photographic layers and live site or marina inspections. Independent authenticated browser clients share session state, observations, activities, annotations, findings and recordings while keeping their own viewpoint. The WebXR path renders that same geometry and evidence under headset emulation.
 
-The launcher tests port availability by binding, confirms its own child server's successful startup, and propagates failure status. Windows servers hold exclusive ownership of their listening port. These changes address the receiving desktop's closed-port connection timeout and its observed address-reuse race.
+A civilian request creates a reviewable proposal. Approval starts an activity, moves its virtual inspector to the feature, acquires a new simulated frame and records the resulting finding. Conflicting or ambiguous descriptions ask for a feature choice. Operators can stop an activity. Restarting the service resumes retained work, and repeated requests or approvals preserve the original result.
 
-The measurement report now separates an untrimmed smooth-cell lidar comparison from residual-filtered and plane-adjusted variants. The real-photo headline is 0.190 m median and 0.953 m 95th-percentile absolute residual after a fitted constant offset, over 78,765 cells, 50.6876% of the surface by cell count. Absolute vertical accuracy remains unmeasured. The correction changes reporting and metadata; original model geometry remains unchanged.
+Camera controls provide current samples, retained-frame review, encoded WebM capture, exact source-frame receipts and authenticated peer playback. Site thermal readings and marina hull, pier and cable observations produce explicitly simulated findings with positions, image digests and measurement context. Source camera cadence remains distinct from video encoding cadence.
 
-A new public fixture generates 50 inert simulated camera stations and reconstructs their rendered images. Its recorded run registered all 50 images, produced 45,514 vertices and 90,540 triangles, and passed eight acceptance checks in 256.58 seconds with four CPU threads. That run measures the public fixture, separately from the historical synthetic layer embedded in the demonstration.
+The input layer accepts bounded ROS 2, PX4, ArduPilot, ArduSub, AIS, radar, ADS-B, TAK and Skydio demonstration envelopes. Native ROS 2 DDS and unarmed firmware simulator runs exercise the respective receive paths. Every ingestion requires a simulation declaration. The included fixture producers expose inspection observations and telemetry negotiation; the published application contains no flight-control bridge.
 
-## Qualification boundary
+## Reconstruction
 
-Read QUALIFICATION.json for the current application hash, source hashes, named checks, runtime backends and numerical evidence. Desktop and emulated WebXR use the same mesh. Emulated headset checks establish application/API behavior; physical optics, tracking, performance and ergonomics remain unqualified.
+The new joint result comes from two separate 25-photo simulated camera traversals. All 50 images registered in one solve, with 22,257 cross-source sparse landmarks, 508 cross-source image pairs and 49 dense pairs involving both cameras. Its single surface has 23,993 vertices and 47,288 faces, with 97.52% evaluated footprint coverage.
 
-The local sharing server binds to 127.0.0.1 and shares state among browser clients on that computer. It provides no multi-host deployment, remote authentication or internet service.
+The retained synthetic comparison measures median vertical error of 0.01381 m, 95th-percentile error of 0.04819 m and maximum error of 5.338 m. The maximum occurs at a structure edge; one of 17,599 evaluated footprint vertices exceeds one metre. These results qualify this controlled fixture. The earlier real-photo reconstruction retains its original alignment, height-datum and surface-representation limits.
 
-The static survey exporter has five passing tests. Official ATAK-CIV installed and reached its first-launch agreement in an isolated Android emulator. Native import, marker rendering, coordinates, mesh display and WinTAK remain unqualified pending the vendor-agreement decision. The native qualification file retains the premature agreement click and subsequent reset as separate observed events.
+## Qualification and installation
 
-This edition does not establish whole-product parity with TengwarOS. The historical private project and its live control integrations are outside this source snapshot.
+Extract the application archive and run `python launch_workspace.py`, or double-click `Open-Workspace.cmd` on Windows. The default port is 8932. The launcher stores a persistent session and a private connection file in the user's application-data directory. A private-LAN bind permits other computers to join with that connection file; HTTPS or a localhost tunnel supplies the secure context required by WebXR.
+
+Run `python release/verify_bundle.py .` before editing the package, then `python release/acceptance.py --workspace .` for the actual-service acceptance sequence. The latter checks source integrity, authentication, interface examples, proposal/approval behavior, interruption recovery, exact fresh image evidence, shared annotations and stale-edit rejection. Browser and native simulator recipes accompany the source. QUALIFICATION.json records exact build identities and scoped evidence; the release evidence archive preserves the underlying reports.
+
+## Explicit boundaries
+
+The named cloud provider for this edition is Skydio. Its documented status envelope passes the local fixture path. Two bounded connections to its public demonstration stream opened but delivered no messages. Credentialed Skydio Cloud interoperability remains unqualified.
+
+AIS qualification covers the documented selected NMEA position reports. The radar adapter uses the published synthetic range/bearing schema. The current ADS-B and TAK input checks use synthetic records; the separately linked native ATAK record establishes the historical static import and prerecorded-file result.
+
+The live camera scenes use procedural imagery and sensor values. ROS 2 transports actual generated grayscale image bytes. Findings do not establish arbitrary visual understanding or image-only localization on real footage. Geographic inputs preserve their original height datum and render on the declared reference plane when a shared vertical datum is unavailable.
+
+Simulation and headset emulation are the accepted execution standard for this release. Physical aircraft, cameras, headsets and handsets have no new field qualification. Lattice service exchange, software-origin self-certification and comparative superiority over another product remain separate unsupported claims.

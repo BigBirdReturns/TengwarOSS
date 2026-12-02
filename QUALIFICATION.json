@@ -1,163 +1,161 @@
 {
-  "schema": "tengwaross-civilian-release-qualification-v1",
-  "version": "0.1.0-civilian",
+  "schema": "tengwaross-civilian-live-release-qualification-v2",
+  "version": "0.2.0-civilian",
   "status": "qualified_within_recorded_scope",
+  "prepared_utc": "2026-12-02T00:25:22.617055+00:00",
+  "acceptance_standard": "Civilian simulation and software emulation; independent-computer sharing and persistent recovery are explicit checks.",
+  "scope": "One persistent 3D inspection workspace with completed photographic layers, live simulated cameras and activities, shared evidence, native simulation inputs and an emulated headset.",
+  "whole_product_advertised_parity": false,
   "artifact": {
     "path": "workspace/index.html",
-    "bytes": 43385836,
-    "sha256": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83"
+    "bytes": 64997439,
+    "sha256": "154d18810beeebf9894cab889d042aafec40d742721f188c79ce8980ed029c1c",
+    "embedded_project_sha256": "a28edc24b895149a53f3eabbdead1deb5288450c1bb1ce882b39c7115159e64c",
+    "layer_count": 3
   },
-  "scope": "Completed static civilian survey reconstruction, review, project exchange and shared local annotation.",
-  "whole_product_advertised_parity": false,
+  "frozen_source_sha256": {
+    "survey_view/serve_workspace.py": "92515ea880067880231383550735d34c542039c85f1adcd5e63bde80acbf440d",
+    "survey_view/live_state.py": "f7c199f842194c10c7f984d3fa0ead312730c89de451eb144d13227b56737659",
+    "survey_view/live_simulation.py": "61dd78b19f4bea03efce81fcbe3ed070fc229bb673d2442bebad1f6869caf86a",
+    "survey_view/live_fixtures.py": "34382feba2a52d2316d3b4798115e3f67e533115bc844150cb2464301524ebb7",
+    "survey_view/live_recordings.py": "fb1c578a28c23e92720339f680c84e529edb7bfb7f3d20edecf779fc8da5be22",
+    "survey_view/viewer.html": "a78061e340711d9dcfef89180c6dbffe546bd42ec7386a85cf88ca5b7f394cf2",
+    "survey_view/workspace.js": "4d950ec1c5c413496aba79bbbc0db3f55eb7821fdfe1515e232b97fd5fc3bb18",
+    "survey_view/live_view.js": "57d9cf36730614faa686b322895ee28f15f11ec5685baafd6a76559e439dd09f",
+    "survey_view/video_capture.js": "a2b8e06f91a70cc2f9798e80cb1c927b5d93090a68ef3a0e1d25581ee460e54d",
+    "survey_view/build.py": "1302f8d0cb0682fcf65b2fd388a119cc0e863e9bdaacabe9eace6c0b5b1fcc3b",
+    "launch_workspace.py": "4a728366c6453165979bff50a4a5051f2cbea92c2e5df170f8816a0912a599f1",
+    "simulation/feed_workspace.py": "028f21297976dff52a3ea8c0f07c94997f741080014638759e5df017bbb1fa9a",
+    "simulation/mavlink_inspection.py": "2b1dd6629fb762fb277deb6588a660958caf7df4b3a47b403988949d4e7c5610",
+    "simulation/ros2_inspection.py": "09a92bbd25b7355e1cbddaea811c167dc856c547819c929e9904f961c8859f7a",
+    "survey_view/qa_remote.mjs": "b46211b1167b2adc164c9c20e73fb9ef7bb2b6afd21efbd0fad01f27ccf71d85"
+  },
+  "evidence": {
+    "archive": "TengwarOSS-Civilian-0.2.0-live-evidence.zip",
+    "manifest_sha256": "196753fbc52868bd10fb9c9629abfc973c745eb85e1180fcb8fe77f9a7309a58",
+    "portable_receipts": "Private host names and runtime locations are replaced by role labels. The evidence manifest retains original and portable digests."
+  },
   "suites": {
-    "desktop_offline_import_and_emulated_xr": {
-      "schema": "survey-workspace-qualification-v1",
-      "artifact": {
-        "file": "index.html",
-        "sha256": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83",
-        "bytes": 43385836
-      },
-      "checked_utc": "2026-12-01T10:05:26Z",
-      "scope": [
-        "desktop rendering and input",
-        "offline persistence and concurrent-tab conflict handling",
-        "completed layer/project import and export",
-        "source-byte integrity",
-        "emulated WebXR session, stereo render, pose and controller exit"
-      ],
+    "backend": {
+      "status": "passed",
+      "tests": 13,
+      "evidence": "live-backend-tests.log",
+      "mesh_anchor_check": "live-backend-r02-anchoring.json"
+    },
+    "browser": {
+      "html_sha256": "154d18810beeebf9894cab889d042aafec40d742721f188c79ce8980ed029c1c",
       "checks": [
         {
-          "name": "Real reconstruction visible at first open",
-          "pass": true,
+          "check": "Unauthenticated landing has no source data",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "Authenticated operators see the same session, with independent view labels",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "Session token removed from browser address",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "Site sensors follow exact bound survey and ENU transform",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "Camera source and retained history select real alternate images",
+          "passed": true,
           "detail": {
-            "version": "160",
-            "context": "WebGL2RenderingContext",
-            "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-            "width": 1122,
-            "height": 695,
-            "calls": 177,
-            "triangles": 310365,
-            "points": 0
+            "live_before_navigation": "site-thermal-00000016",
+            "replayed": "site-thermal-00000015"
           }
         },
         {
-          "name": "All source identities retained",
-          "pass": true,
+          "check": "Live-follow resumes the selected source",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Primary height statistic identifies fitted residual scope",
-          "pass": true,
+          "check": "Ambiguous request requires an explicit choice",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "All real source photograph previews decode",
-          "pass": true,
-          "detail": 172
-        },
-        {
-          "name": "Desktop drag orbits mesh and compass",
-          "pass": true,
+          "check": "Cancellation leaves zero committed findings",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Shift-drag pans desktop camera",
-          "pass": true,
+          "check": "Confirmed inspection displays active progress",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Wheel changes zoom",
-          "pass": true,
+          "check": "Completed inspection has a fresh post-approval frame",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Map view points down",
-          "pass": true,
+          "check": "A confirmed finding reaches the second operator and reopens the exact frame",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Recorded camera path can be hidden",
-          "pass": true,
+          "check": "Image-linked finding has a 3D marker",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Source surface points can be inspected",
-          "pass": true,
+          "check": "Camera video exposes native WebM playback and source receipt",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Photo input selects matching recorded camera and time",
-          "pass": true,
+          "check": "Peer operator can decode and play the verified shared WebM",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Surface click creates source-bound ENU annotation",
-          "pass": true,
+          "check": "Disconnect pauses changes and retains shared finding",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Annotation can be inspected and edited",
-          "pass": true,
+          "check": "Marine simulation uses a detached frame and keeps peer on site",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Project export preserves all source bytes and notes",
-          "pass": true,
+          "check": "Live workspace fits mobile width",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Raw model download retains exact source hash",
-          "pass": true,
+          "check": "Session reconnects after reload without a fragment",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Offline browser reopen restores annotation",
-          "pass": true,
+          "check": "Marine finding survives frontend reload",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Offline tabs compare revisions atomically and retain stale draft",
-          "pass": true,
+          "check": "Completed survey and original photographs remain inspectable",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Mobile layout remains within viewport",
-          "pass": true,
+          "check": "Shared simulated feeds populate live source lists and 3D markers",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Offline experience has no network dependency",
-          "pass": true,
-          "detail": []
-        },
-        {
-          "name": "One-layer project starts with one model",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "Completed second layer imports and focuses correct geographic site",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "Exported project reopens complete observations and source layers",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "Import rejects modified source bytes",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "Pinned emulator exposes immersive-vr support",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "Immersive session renders two eye views",
-          "pass": true,
+          "check": "Emulated headset renders stereo live geometry and paired evidence image",
+          "passed": true,
           "detail": {
             "supported": true,
             "active": true,
@@ -179,409 +177,623 @@
               ]
             },
             "referenceSpace": "local-floor",
-            "tableScale": 0.008915993130701825
+            "tableScale": 0.01749349659457922,
+            "liveFrame": "activity-9716488d6f064d36aacbea503cad9f8c-frame"
           }
         },
         {
-          "name": "Desktop and XR use identical scene and mesh objects",
-          "pass": true,
+          "check": "XR exit restores the desktop shared scene",
+          "passed": true,
           "detail": null
         },
         {
-          "name": "Headset pose change reaches rendered session",
-          "pass": true,
-          "detail": {
-            "position": [
-              0.20000000298023224,
-              1.649999976158142,
+          "check": "Browser fallback verifies source and image SHA-256 without SubtleCrypto",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "check": "Browser raises no JavaScript errors",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "captures": [
+        "site-live.png",
+        "shared-thermal-finding.png",
+        "shared-recorded-video.png",
+        "marine-finding.png",
+        "live-mobile.png",
+        "live-xr-emulated.png"
+      ],
+      "javascript_errors": [],
+      "headset_hardware_qualified": false
+    },
+    "recipient_actual_service": {
+      "schema": "tengwaross-recipient-acceptance-v1",
+      "html_sha256": "154d18810beeebf9894cab889d042aafec40d742721f188c79ce8980ed029c1c",
+      "session_id": "live-59af56cca416463182d896741a348743",
+      "finding_id": "finding-6231026bd29e4e8d9df744f1bdb46919",
+      "frame_sha256": "39fb3b642559a2de26de3f0519089918163ff547d4efea3fc8d1d17bab22f53f",
+      "checks": [
+        {
+          "name": "Owned service starts the embedded project",
+          "passed": true
+        },
+        {
+          "name": "Session data requires its access token",
+          "passed": true
+        },
+        {
+          "name": "Published survey layers are available",
+          "passed": true,
+          "detail": 3
+        },
+        {
+          "name": "Source model bytes match their declared digest",
+          "passed": true
+        },
+        {
+          "name": "Camera image bytes match the frame record",
+          "passed": true
+        },
+        {
+          "name": "All nine interface examples enter the same session",
+          "passed": true
+        },
+        {
+          "name": "Repeated demo loading retains the same observation identities",
+          "passed": true
+        },
+        {
+          "name": "Ambiguous activity asks for an explicit feature",
+          "passed": true
+        },
+        {
+          "name": "Inspection request creates a proposal",
+          "passed": true
+        },
+        {
+          "name": "Retried request keeps the original proposal",
+          "passed": true
+        },
+        {
+          "name": "Approval starts a durable activity",
+          "passed": true
+        },
+        {
+          "name": "Approval does not prematurely create a finding",
+          "passed": true
+        },
+        {
+          "name": "Activity advances to capture before completion",
+          "passed": true
+        },
+        {
+          "name": "Service restart retains the shared session",
+          "passed": true
+        },
+        {
+          "name": "Interrupted inspection completes once",
+          "passed": true
+        },
+        {
+          "name": "Repeated approval after recovery returns one completed result",
+          "passed": true
+        },
+        {
+          "name": "Completion uses a new frame captured after approval",
+          "passed": true
+        },
+        {
+          "name": "Recovered finding binds exact new image and reading",
+          "passed": true
+        },
+        {
+          "name": "Shared survey annotation persists beside the live inspection",
+          "passed": true
+        },
+        {
+          "name": "A stale survey edit is rejected",
+          "passed": true
+        },
+        {
+          "name": "Event export retains approval, capture and completion",
+          "passed": true
+        }
+      ],
+      "passed": 21,
+      "failed": 0,
+      "elapsed_s": 10.329,
+      "status": "passed"
+    },
+    "packaged_launcher": {
+      "schema": "tengwaross-launcher-qualification-v1",
+      "status": "passed",
+      "html_sha256": "154d18810beeebf9894cab889d042aafec40d742721f188c79ce8980ed029c1c",
+      "launcher_sha256": "4a728366c6453165979bff50a4a5051f2cbea92c2e5df170f8816a0912a599f1",
+      "checks": [
+        {
+          "name": "Packaged launcher starts authenticated matching application",
+          "passed": true
+        },
+        {
+          "name": "Connection file carries fragment access",
+          "passed": true
+        },
+        {
+          "name": "Token file has private POSIX mode",
+          "passed": true
+        },
+        {
+          "name": "Second launcher rejects occupied port",
+          "passed": true
+        },
+        {
+          "name": "Port conflict leaves original service running",
+          "passed": true
+        },
+        {
+          "name": "Ctrl+C stops launcher cleanly",
+          "passed": true
+        },
+        {
+          "name": "Reopen uses same private access token",
+          "passed": true
+        },
+        {
+          "name": "Reopen resumes same project",
+          "passed": true
+        },
+        {
+          "name": "Startup logs keep token out",
+          "passed": true
+        }
+      ]
+    },
+    "independent_computers_and_same_session_headset": {
+      "schema": "tengwaross-cross-computer-acceptance-v1",
+      "result": "passed",
+      "html_sha256": "154d18810beeebf9894cab889d042aafec40d742721f188c79ce8980ed029c1c",
+      "session_id": "live-5d9affe8a3014f528717ff9f2852abaf",
+      "annotation_id": "mx5dh20c-pcljboeakqj",
+      "finding_id": "finding-a8eccb21461440199007d807acf3537c",
+      "frame_id": "activity-a8eccb21461440199007d807acf3537c-frame",
+      "frame_sha256": "8b06e00a7a8f78af2174a951aa2c081fa3a19cf1676ef15e5e0843f41aad815a",
+      "layers": [
+        {
+          "result_id": "civil-site-survey-20261201-r02",
+          "id": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62.59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102",
+          "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
+          "manifest_sha256": "59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102"
+        },
+        {
+          "result_id": "sheffield-cross-real-20261201",
+          "id": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1.001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002",
+          "model_sha256": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1",
+          "manifest_sha256": "001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002"
+        },
+        {
+          "result_id": "civilian-multi-camera-fixture-v1",
+          "id": "d418ff2fe1af225b55e299d0fd87a5c04822355cfa6cb78b8a865fa84487d595.78a768f27711dac7ece6fd87919cced93357bc711f7503eafd07693ae345e8af",
+          "model_sha256": "d418ff2fe1af225b55e299d0fd87a5c04822355cfa6cb78b8a865fa84487d595",
+          "manifest_sha256": "78a768f27711dac7ece6fd87919cced93357bc711f7503eafd07693ae345e8af"
+        }
+      ],
+      "source_check": {
+        "same_layer_ids_and_digests": true,
+        "same_session": true,
+        "same_annotation": true,
+        "same_finding": true,
+        "same_frame": true,
+        "same_frame_digest": true
+      },
+      "interruption": {
+        "phase": "capturing",
+        "findings_at_stop": 0,
+        "stopped_utc": "2026-12-02T00:13:14.993+00:00",
+        "offline_utc": "2026-12-02T00:13:16.209+00:00",
+        "recovered_utc": "2026-12-02T00:13:25.050+00:00",
+        "completed_utc": "2026-12-02T00:13:23.922Z"
+      },
+      "w03": {
+        "host": "primary-linux",
+        "checks": {
+          "W03 browser receives W02 surface annotation": true,
+          "Service stopped during capture before any finding": true,
+          "Same session and annotation survive restart": true,
+          "Exactly one fresh thermal finding completes": true,
+          "Final roof finding uses validated mesh anchor": true,
+          "IWER stereo sees the same recovered session and capture": true,
+          "Marina remains detached and renders 3D geometry": true,
+          "Browser raises no JS errors": true
+        },
+        "immersive": {
+          "session": "live-5d9affe8a3014f528717ff9f2852abaf",
+          "finding": "finding-a8eccb21461440199007d807acf3537c",
+          "frame": "activity-a8eccb21461440199007d807acf3537c-frame",
+          "views": 2,
+          "utc": "2026-12-02T00:13:27.924+00:00"
+        },
+        "roof_enu_m": [
+          -11.5,
+          11.46,
+          5.28
+        ],
+        "evidence": [
+          "PRIMARY-BROWSER.json",
+          "primary-peer-annotation.png",
+          "primary-during-outage.png",
+          "primary-recovered-thermal-roof.png",
+          "primary-shared-session-iwer.png",
+          "primary-marine-geometry.png",
+          "recovered-frame.svg"
+        ]
+      },
+      "w02": {
+        "host": "peer-linux",
+        "status": "passed",
+        "connection": "http://<private-lan-address>:8942",
+        "session": "live-5d9affe8a3014f528717ff9f2852abaf",
+        "layers": [
+          {
+            "id": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62.59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102",
+            "result_id": "civil-site-survey-20261201-r02"
+          },
+          {
+            "id": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1.001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002",
+            "result_id": "sheffield-cross-real-20261201"
+          },
+          {
+            "id": "d418ff2fe1af225b55e299d0fd87a5c04822355cfa6cb78b8a865fa84487d595.78a768f27711dac7ece6fd87919cced93357bc711f7503eafd07693ae345e8af",
+            "result_id": "civilian-multi-camera-fixture-v1"
+          }
+        ],
+        "annotation": "mx5dh20c-pcljboeakqj",
+        "finding": "finding-a8eccb21461440199007d807acf3537c",
+        "frame": "activity-a8eccb21461440199007d807acf3537c-frame",
+        "frame_sha256": "8b06e00a7a8f78af2174a951aa2c081fa3a19cf1676ef15e5e0843f41aad815a",
+        "finding_marker": true,
+        "node": "v22.22.1",
+        "browser": "Chrome/156.0.8078.47",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 51,
+        "offline_elapsed_s": 1.811,
+        "recovered_elapsed_s": 10.86,
+        "errors": [],
+        "passed": true,
+        "evidence_path": "peer/",
+        "evidence": [
+          "PEER-BROWSER.json",
+          "PEER-CROSS-HOST-IDENTITY.json",
+          "peer-start.png",
+          "peer-annotation.png",
+          "peer-final.png"
+        ]
+      },
+      "runtime_job": "civilian-final-cross-host-server-recovered-20261202"
+    },
+    "native_inputs_to_shared_state": {
+      "schema": "tengwaross-native-live-acceptance-v1",
+      "status": "passed",
+      "simulation": true,
+      "checks": [
+        {
+          "id": "native_receipt_and_input_integrity",
+          "status": "passed",
+          "description": "Four final native receipts with exact byte digests and explicit simulation scope"
+        },
+        {
+          "id": "http_delivery_and_audit",
+          "status": "passed",
+          "count": 450,
+          "description": "Each accepted input digest matched its unique retained observation and audit event"
+        },
+        {
+          "id": "native_position_conversion",
+          "status": "passed",
+          "description": "ROS ENU poses, MAVLink North/East/Down conversion and 24 qualifying geographic position/datum checks"
+        },
+        {
+          "id": "simulator_operation_scope",
+          "status": "passed",
+          "count": 3,
+          "description": "All firmware simulator heartbeats remained unarmed and receipts recorded zero flight-control commands"
+        },
+        {
+          "id": "native_unavailable_wire_values",
+          "status": "passed",
+          "count": 17,
+          "description": "Native nonfinite values matched JSON null using retained MAVLink packet bytes"
+        },
+        {
+          "id": "ros2_grayscale_camera_frames",
+          "status": "passed",
+          "count": 12,
+          "description": "Dynamic ROS 2 camera, authenticated PNG MIME and digest, and byte-exact decoded active pixels"
+        }
+      ],
+      "session_id": "live-5d9affe8a3014f528717ff9f2852abaf",
+      "workspace_project_id": "civilian-live-inspection-020",
+      "distinct_retained_observations": 450,
+      "four_native_families": {
+        "px4": {
+          "native_receipt": "px4-live.json",
+          "native_receipt_sha256": "2272f4d2d5892ac11120c1303a7aeac5b8afaf9fc92f78d3674ff1132301747e",
+          "http_deliveries": 258,
+          "retained_observations": 258,
+          "matching_audit_events": 258,
+          "counts_by_message": {
+            "LOCAL_POSITION_NED": 88,
+            "VFR_HUD": 17,
+            "ATTITUDE": 145,
+            "GLOBAL_POSITION_INT": 8
+          },
+          "observations_with_unavailable_wire_fields_checked_as_json_null": 17,
+          "image_id": "sha256:35e12f249aaeaa90c30fa5f7854186a30bebef1fdef23fb2a685a6885248f761",
+          "reported_unarmed": true,
+          "flight_control_commands": 0,
+          "near_origin_global_position_checks": 8,
+          "first_coordinate_example": {
+            "wgs84": {
+              "lat": 38.7880442,
+              "lon": -99.9671783,
+              "height_m": 664.69,
+              "height_reference": "mean-sea-level"
+            },
+            "reference_plane_enu_m": [
+              -69.864,
+              -0.521,
               0
-            ],
-            "orientation": [
-              -0.14943812787532806,
-              0,
-              0,
-              0.9887710809707642
             ]
           }
         },
-        {
-          "name": "Controller select exits immersive session",
-          "pass": true,
-          "detail": {
-            "supported": true,
-            "active": false,
-            "frames": 23,
-            "views": 2,
-            "starts": 1,
-            "ends": 1,
-            "pose": {
-              "position": [
-                0.20000000298023224,
-                1.649999976158142,
-                0
-              ],
-              "orientation": [
-                -0.14943812787532806,
-                0,
-                0,
-                0.9887710809707642
-              ]
+        "ardupilot": {
+          "native_receipt": "ardupilot-live.json",
+          "native_receipt_sha256": "424ec7c38456e71eceee115907a4d5b3074c61d9db2c7422efe3e6adb5d36fcb",
+          "http_deliveries": 83,
+          "retained_observations": 83,
+          "matching_audit_events": 83,
+          "counts_by_message": {
+            "ATTITUDE": 38,
+            "VFR_HUD": 37,
+            "GLOBAL_POSITION_INT": 8
+          },
+          "observations_with_unavailable_wire_fields_checked_as_json_null": 0,
+          "image_id": "sha256:3000a984fc2e3a1afb0adbd69741d98aaf084776d092fc8e6f179647f4852e42",
+          "reported_unarmed": true,
+          "flight_control_commands": 0,
+          "near_origin_global_position_checks": 8,
+          "first_coordinate_example": {
+            "wgs84": {
+              "lat": 38.788049,
+              "lon": -99.9663743,
+              "height_m": 663.89,
+              "height_reference": "mean-sea-level"
             },
-            "referenceSpace": "local-floor",
-            "tableScale": 1
+            "reference_plane_enu_m": [
+              -0.009,
+              0.011,
+              0
+            ]
           }
         },
-        {
-          "name": "Desktop input works after XR exit",
-          "pass": true,
-          "detail": null
-        },
-        {
-          "name": "No uncaught browser errors",
-          "pass": true,
-          "detail": []
-        }
-      ],
-      "passed": 30,
-      "failed": 0,
-      "browser": {
-        "name": "Google Chrome",
-        "version": "155.0.8059.84",
-        "playwright": "1.57.0",
-        "sandbox_enabled": true
-      },
-      "renderer": {
-        "version": "160",
-        "context": "WebGL2RenderingContext",
-        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-        "width": 1100,
-        "height": 800,
-        "calls": 368,
-        "triangles": 620750,
-        "points": 0
-      },
-      "emulator": {
-        "name": "IWER",
-        "version": "2.9.0",
-        "sha256": "071d2212f0ea503f656f08c0437aef896a46907a0f07542a0798626923a6f7e0"
-      },
-      "xr": {
-        "hardware_qualified": false,
-        "mode": "immersive-vr",
-        "reference_space": "local-floor",
-        "views": 2,
-        "rendered_frames": 23,
-        "session_starts": 1,
-        "session_ends": 1,
-        "same_scene_object": true,
-        "same_geometry_object": true,
-        "controller_exit_observed": true
-      },
-      "layers": [
-        {
-          "id": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1.001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002",
-          "result_id": "sheffield-cross-real-20261201",
-          "model_sha256": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1",
-          "manifest_sha256": "001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002"
-        },
-        {
-          "id": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62.59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102",
-          "result_id": "civil-site-survey-20261201-r02",
-          "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
-          "manifest_sha256": "59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102"
-        }
-      ],
-      "source_sha256": {
-        "survey_view/build.py": "69cd029ae5f84e0db6109551334827d9decd82315beb600965ef3b8e01a1fced",
-        "survey_view/viewer.html": "8374b2c71fc1a913d0d099024816d449f8cd260707236163d98bb270201a9654",
-        "survey_view/workspace.js": "f0239e859fe46b47e0289c135f2e016c5d1bb432820b83c20944e59a405738d0",
-        "survey_view/serve_workspace.py": "d676a0a97d2eb1c404d01aa1e324b67c8736fbbadcb5d4b5621d19e492a5f5e8",
-        "survey_view/qa.py": "c32f8e2239bf412a52d60742fb4ad8d65af5fd7a340ab5fc38ed99656a345b68",
-        "survey_view/qa_workspace.py": "86e7c387dd787119ebf0223b9432f70aa327f1bb239fd25e8c0ac64bee7719ec",
-        "survey_view/qa_xr.py": "6161a74cbefd0680044080a4e57ad2566336424044104744633cece29fab34c3"
-      },
-      "visual_review": {
-        "desktop": true,
-        "surface_annotation": true,
-        "mobile": true,
-        "second_layer": true,
-        "emulated_stereo": true
-      },
-      "verification_boundary": [
-        "Two-client shared-server acceptance is recorded separately on the receiving desktop.",
-        "Physical headset optics, tracking, performance and ergonomics were not qualified.",
-        "Software-rendered emulation verifies application integration, not physical-headset frame rate."
-      ],
-      "execution_notes": [
-        "A combined browser run passed 23 desktop/offline checks before the host job task-count limit interrupted shared-client startup. No host limits or browser sandbox settings were weakened. Shared acceptance moved to the receiving desktop.",
-        "The XR-only run used four available CPU cores and pinned IWER 2.9.0 in its isolated test context; the application contains no emulator."
-      ]
-    },
-    "receiving_shared_clients": {
-      "schema": "civilian-workspace-receiving-qa-v1",
-      "status": "passed",
-      "scope": "frozen completed civilian 3D workspace; two independent native Edge clients; loopback shared mode",
-      "started_utc": "2026-12-01T10:45:50.319836+00:00",
-      "finished_utc": "2026-12-01T10:46:15.537203+00:00",
-      "html_sha256": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83",
-      "source_file_hashes": {
-        "launch_workspace.py": "ddcc83cd1f84fd2ddc0e75fdf3cfbac255bc21a22532926581d1399c8aff9e91",
-        "survey_view/serve_workspace.py": "2c9c548ff47cec03a9546c19b3610bdc36872f9b02604a3afb9b426ec4a8e549"
-      },
-      "receiving_archive_sha256": "dae346b3c7ea4098f874dd1e3281b51a8869a02eaa0595be4c32a39233d202dd",
-      "bundle": {
-        "status": "verified",
-        "files": 45,
-        "version": "receiving-qa-only",
-        "public_source_tree": "1cee273db50a4251f7bee76f059b3a1ee1683ba4",
-        "source_tree_verified": true
-      },
-      "runtime": {
-        "browser": "native Microsoft Edge",
-        "browser_version": "158.0.4370.45",
-        "browser_executable_sha256": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
-        "python_version": "3.13.15",
-        "headless": false,
-        "chromium_sandbox": true,
-        "graphics": {
-          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "vendor": "Google Inc. (Google)",
-          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
-        },
-        "backend_service": "tengwaross-survey-workspace",
-        "backend_transport": "loopback HTTP"
-      },
-      "sources": [
-        {
-          "result_id": "sheffield-cross-real-20261201",
-          "model_sha256": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1",
-          "manifest_sha256": "001373ba7624b9559a2cd782a913c3f6dedc5dd7520de499959e5861c6001002"
-        },
-        {
-          "result_id": "civil-site-survey-20261201-r02",
-          "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
-          "manifest_sha256": "59ff9698a68ff6f71d196a17b41e6d674404fa47d8ce2de1b252266e46fa5102"
-        }
-      ],
-      "checks": [
-        {
-          "name": "QA runs in the active console session",
-          "pass": true
-        },
-        {
-          "name": "Frozen bundle verifies on receiving seat",
-          "pass": true
-        },
-        {
-          "name": "Received HTML has frozen exact bytes",
-          "pass": true,
-          "detail": {
-            "bytes": 43385836,
-            "sha256": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83"
-          }
-        },
-        {
-          "name": "Primary reconstruction and manifest match frozen identities",
-          "pass": true
-        },
-        {
-          "name": "Every embedded model and manifest verifies independently",
-          "pass": true
-        },
-        {
-          "name": "Fresh QA state has no preexisting annotations",
-          "pass": true
-        },
-        {
-          "name": "Actual backend identifies the frozen shared project",
-          "pass": true,
-          "detail": {
-            "service": "tengwaross-survey-workspace",
-            "version": 0
-          }
-        },
-        {
-          "name": "Backend source identity equals the embedded project",
-          "pass": true
-        },
-        {
-          "name": "HTTP backend serves the exact frozen HTML",
-          "pass": true
-        },
-        {
-          "name": "Both native clients render the real reconstruction",
-          "pass": true
-        },
-        {
-          "name": "Browser contexts have independent storage",
-          "pass": true
-        },
-        {
-          "name": "Two clients join the same clean shared version",
-          "pass": true
-        },
-        {
-          "name": "Browser source hashes match the backend",
-          "pass": true
-        },
-        {
-          "name": "Owned Edge window is visible in the active console",
-          "pass": true
-        },
-        {
-          "name": "Native surface click creates a source-bound annotation",
-          "pass": true
-        },
-        {
-          "name": "Client A annotation propagates to independent client B",
-          "pass": true
-        },
-        {
-          "name": "Stale native UI save returns actual HTTP 409",
-          "pass": true,
-          "detail": [
-            {
-              "status": 409,
-              "if_match": "\"1\""
-            }
-          ]
-        },
-        {
-          "name": "Conflict retains B draft and committed A text",
-          "pass": true
-        },
-        {
-          "name": "Explicit retry returns HTTP 200 at current revision",
-          "pass": true,
-          "detail": [
-            {
-              "status": 409,
-              "if_match": "\"1\""
+        "ardusub": {
+          "native_receipt": "ardusub-live.json",
+          "native_receipt_sha256": "324bbcbcaca7c18eb628994bb793af5252f20ebe448bb30033107da3038c2026",
+          "http_deliveries": 85,
+          "retained_observations": 85,
+          "matching_audit_events": 85,
+          "counts_by_message": {
+            "ATTITUDE": 39,
+            "VFR_HUD": 38,
+            "GLOBAL_POSITION_INT": 8
+          },
+          "observations_with_unavailable_wire_fields_checked_as_json_null": 0,
+          "image_id": "sha256:7ad3b75de83f9324751d2e29460b859ef3e5e87367fad785d831dae83ac166c7",
+          "reported_unarmed": true,
+          "flight_control_commands": 0,
+          "near_origin_global_position_checks": 8,
+          "first_coordinate_example": {
+            "wgs84": {
+              "lat": 33.0,
+              "lon": -97.1,
+              "height_m": 0.0,
+              "height_reference": "mean-sea-level"
             },
-            {
-              "status": 200,
-              "if_match": "\"2\""
-            }
-          ]
+            "reference_plane_enu_m": [
+              0.0,
+              0.0,
+              0
+            ]
+          }
         },
-        {
-          "name": "Explicit retry converges both clients",
-          "pass": true
-        },
-        {
-          "name": "Native model download preserves exact source bytes",
-          "pass": true
-        },
-        {
-          "name": "Native project export binds final notes and both sources",
-          "pass": true
-        },
-        {
-          "name": "Fresh independent client reopens committed shared state",
-          "pass": true
-        },
-        {
-          "name": "Committed state is present in the durable file",
-          "pass": true
-        },
-        {
-          "name": "Actual backend process restarts from durable version",
-          "pass": true
-        },
-        {
-          "name": "Restarted backend reloads exact state and source identity",
-          "pass": true
-        },
-        {
-          "name": "Native client renders restored state after server restart",
-          "pass": true
-        },
-        {
-          "name": "No uncaught browser errors",
-          "pass": true,
-          "detail": []
-        },
-        {
-          "name": "No unexpected browser console errors",
-          "pass": true,
-          "detail": []
-        },
-        {
-          "name": "Workspace requests stay on the owned loopback backend",
-          "pass": true,
-          "detail": []
+        "ros2": {
+          "native_receipt": "ros2-live.json",
+          "native_receipt_sha256": "ae160351ab00495427a139689d67bba536343a9bbd7432eac0c3a528cddaa6b9",
+          "http_deliveries": 24,
+          "retained_observations": 24,
+          "matching_audit_events": 24,
+          "counts_by_message": {
+            "pose": 12,
+            "image": 12
+          },
+          "observations_with_unavailable_wire_fields_checked_as_json_null": 0,
+          "camera_id": "ros2-site-image",
+          "source_pixel_exact_png_frames": 12
         }
-      ],
-      "passed": 30,
-      "failed": 0,
-      "conflict": {
-        "stale_write_if_match": 1,
-        "http_status": 409,
-        "draft_retained": true,
-        "explicit_retry_if_match": 2,
-        "retry_http_status": 200,
-        "converged_version": 3
-      },
-      "durability": {
-        "fresh_client_restored": true,
-        "actual_server_process_restarted": true,
-        "restored_version": 3,
-        "exact_source_identity_preserved": true
-      },
-      "browser_errors": {
-        "uncaught": [],
-        "unexpected_console": [],
-        "expected_handled_conflict_diagnostics": {
-          "reason": "Deliberately induced and handled stale-write HTTP 409",
-          "messages": [
-            "Failed to load resource: the server responded with a status of 409 (Conflict)",
-            "Error: Another client saved a newer version. Your draft is retained. Review current state, then choose “Use current version” to retry."
-          ]
-        }
-      },
-      "visual_evidence": {
-        "capture_count": 6,
-        "retained_on_native_host": true
-      },
-      "cleanup": {
-        "owned_browsers_closed": true,
-        "owned_server_closed": true,
-        "default_user_profiles_used": false,
-        "other_services_changed": false
-      },
-      "source_delta": {
-        "prior_receiving_receipt_retained": true,
-        "changed": [
-          "Windows launcher bind preflight",
-          "Windows exclusive server bind"
-        ],
-        "html_bytes_changed": false
       }
     },
-    "public_static_camera_fixture": {
-      "schema": "civilian-release-pipeline-check-v1",
-      "status": "complete",
-      "runtime_seconds": 256.58,
-      "counts": {
-        "images": 50,
-        "registered_cameras": 50,
-        "sparse_points": 27439,
-        "dense_points": 1716199,
-        "mesh_vertices": 45514,
-        "mesh_faces": 90540,
-        "stereo_pairs": 45,
-        "min_retained_pair_support": 2
+    "native_camera_in_browser": {
+      "schema": "tengwaross-native-shared-view-v1",
+      "passed": true,
+      "session_id": "live-5d9affe8a3014f528717ff9f2852abaf",
+      "frame_id": "fixture-ae2d248318914463b347ca83f0fdf913-frame",
+      "frame_sha256": "dae3aea320a0384df6208f10ee76c49eea7f8da480bed6a79670789e362dc5d6",
+      "camera_id": "ros2-site-image",
+      "pixels": {
+        "dimensions": [
+          32,
+          24
+        ],
+        "min": 35,
+        "max": 234,
+        "unique_levels": 138,
+        "mime": "image/png",
+        "rendered": true
       },
-      "metrics": {
-        "reprojection_error_px": 0.12257137982603258,
-        "camera_holdout_rmse_m": 0.00247546827242613,
-        "survey_coverage_pct": 100,
-        "surface_error_definition": "vertical distance to withheld scene surface at the same east/north coordinate",
-        "surface_error_median_m": 0.0681055849574399,
-        "surface_error_p95_m": 0.12536741456739742,
-        "surface_error_rmse_m": 0.20635655998705263
+      "source_ros2_receipt_sha256": "ae160351ab00495427a139689d67bba536343a9bbd7432eac0c3a528cddaa6b9",
+      "native_mono8_sha256": "48e4e0d7fc6653a627a3250ad62b6b10e901581eeb346aee87c80e6b32b3f75d",
+      "browser_mono8_sha256": "48e4e0d7fc6653a627a3250ad62b6b10e901581eeb346aee87c80e6b32b3f75d",
+      "visible_native_families": [
+        "PX4",
+        "Copter",
+        "ROS 2",
+        "ArduSub"
+      ]
+    },
+    "documented_input_examples": {
+      "accepted_documented_examples": 9,
+      "examples": [
+        {
+          "protocol": "radar",
+          "scenario": "marine",
+          "label": "Radar return service-buoy"
+        },
+        {
+          "protocol": "ros2",
+          "scenario": "site",
+          "label": "ROS 2 pose fixture"
+        },
+        {
+          "protocol": "ros2",
+          "scenario": "site",
+          "label": "ROS 2 grayscale frame fixture"
+        },
+        {
+          "protocol": "px4",
+          "scenario": "site",
+          "label": "PX4 LOCAL_POSITION_NED"
+        },
+        {
+          "protocol": "ardusub",
+          "scenario": "marine",
+          "label": "ArduSub GLOBAL_POSITION_INT"
+        },
+        {
+          "protocol": "ais",
+          "scenario": "marine",
+          "label": "AIS position fixture"
+        },
+        {
+          "protocol": "adsb",
+          "scenario": "site",
+          "label": "ADS-B replay SIM101"
+        },
+        {
+          "protocol": "tak",
+          "scenario": "site",
+          "label": "Static observation sim-service-access"
+        },
+        {
+          "protocol": "skydio-demo",
+          "scenario": "site",
+          "label": "Skydio telemetry demo SIM-DEMO-01"
+        }
+      ]
+    },
+    "joint_two_camera_reconstruction": {
+      "schema": "survey3d-multi-camera-qualification-v1",
+      "survey_id": "civilian-multi-camera-fixture-v1",
+      "simulation": true,
+      "source_camera_registration": {
+        "camera-east": {
+          "captured": 25,
+          "registered": 25,
+          "registered_fraction": 1.0,
+          "held_out_stations": 5,
+          "held_out_station_rmse_m": 0.0043001232540474926
+        },
+        "camera-west": {
+          "captured": 25,
+          "registered": 25,
+          "registered_fraction": 1.0,
+          "held_out_stations": 5,
+          "held_out_station_rmse_m": 0.003480313204296418
+        }
       },
-      "acceptance": {
+      "shared_known_intrinsics": {
+        "width": 800,
+        "height": 600,
+        "K": [
+          [
+            580.0,
+            0,
+            400.0
+          ],
+          [
+            0,
+            580.0,
+            300.0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "distortion": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gimbal": "stabilized nadir"
+      },
+      "cross_camera_overlap": {
+        "sparse_landmarks": 25553,
+        "cross_camera_sparse_landmarks": 22257,
+        "cross_camera_registered_image_pairs_with_common_landmarks": 508,
+        "retained_stereo_pairs": 49,
+        "cross_camera_retained_stereo_pairs": 49,
+        "cross_camera_dense_observations": 1175022,
+        "all_retained_stereo_pairs_cross_camera": true
+      },
+      "fit_from_one_source_predict_other_source": {
+        "camera-east": {
+          "alignment_fit_stations": 25,
+          "other_source_held_out_stations": 25,
+          "other_source_held_out_rmse_m": 0.003234360027975519
+        },
+        "camera-west": {
+          "alignment_fit_stations": 25,
+          "other_source_held_out_stations": 25,
+          "other_source_held_out_rmse_m": 0.003844229693273735
+        }
+      },
+      "surface": {
+        "metrics": {
+          "median_m": 0.013805584957440331,
+          "p95_m": 0.04819091967547056,
+          "rmse_m": 0.047082468075188816,
+          "max_m": 5.338230186061383
+        },
+        "evaluated_footprint_vertices": 17599,
+        "coverage_pct": 97.52,
+        "mean_reprojection_error_px": 0.15167249505808078,
+        "mesh_vertices": 23993,
+        "mesh_faces": 47288
+      },
+      "sha256": {
+        "capture.json": "1d8b39f0765b739933f37b36de13f7ff7b7ce6a903629535998a03df2749bc1f",
+        "source-record.jsonl": "353a8195913ccf30473173f2c1cfc9daa5002e1fda644d77ec16a7fbd6fc27cc",
+        "trajectory.json": "3d881bd256972ec9b56fe152c43640e3c30b9976b575938c7698f9720896fb99",
+        "model.json": "d418ff2fe1af225b55e299d0fd87a5c04822355cfa6cb78b8a865fa84487d595",
+        "reconstruction.json": "9280e12fb191511a4700d4e0ef13a9ea1c47c194beac0ac34697481b081db0f4",
+        "evaluation.json": "4d9736ffacb9dd0252216be42aed0e48b02779b4b40841d837abe60932883515",
+        "withheld/ground_truth.npz": "6d28dd85feedc2b26083fddf908578a698431572224217c7b32b3a39e0850a21"
+      },
+      "checks": {
         "two_pairs_retained_every_vertex": true,
         "registered_at_least_80pct": true,
         "nonflat_surface": true,
@@ -589,438 +801,130 @@
         "at_least_80pct_survey_coverage": true,
         "median_surface_error_under_0_5m": true,
         "p95_surface_error_under_1_5m": true,
-        "camera_holdout_rmse_under_0_5m": true
+        "camera_holdout_rmse_under_0_5m": true,
+        "at_least_80pct_registered_in_each_camera": true,
+        "each_camera_holdout_rmse_under_0_5m": true,
+        "at_least_100_cross_camera_sparse_landmarks": true,
+        "at_least_10_cross_camera_stereo_pairs": true,
+        "both_partition_alignment_transfers_under_0_5m": true
       },
-      "fixture_has_physical_execution": false
-    },
-    "measurement_reporting": {
-      "schema": "civilian-measurement-reporting-qualification-v1",
-      "tests_passed": 10,
-      "tests_failed": 0,
-      "source_sha256": {
-        "survey3d/check_lidar.py": "d806292d8b2f5b026f2c531704178fdea5031271c3f178874b4d36f9289dff0e",
-        "survey3d/test_lidar_reporting.py": "b5e7184557b397eab6850b9937f30678a15f88200c5fd38312115813708f314f"
-      },
-      "retained_source_sha256": {
-        "manifest.json": "974a1366b2f2a9e4033a53073750bf2f6c728cdf1372bdd92200ba834fbdc09a",
-        "lidar-check.json": "d9067e4795758fb7ca80030cd4d1d5febb8bd17d0054805f86d07e43f3c33d0b",
-        "reference-points.json": "53a946e77b78193b8bcdc215f5b6395391b4d13a40ff1ba7ed66a88c3919b23e",
-        "model.json": "7b093ca89502cd7a369785e68664cc418b34927572df1e0d360d2509cfe043d1",
-        "model.ply": "dbc588a3914330646fa45d2d6ea3f4f8160aa34ba5ea77719e89bc099b43b961",
-        "model.obj": "35879cce9d1d587cb604ecf13ba3320bfea1d05b17732872ca1a7828a9b1a8d9"
-      },
-      "retained_source_unchanged": true,
-      "corrected_manifest_sha256": "0bbe10498277130c6902f325fcdfde52bc8516fcb57e5936d667d8fa812a6359",
-      "headline": {
-        "value_m": 0.19,
-        "p95_abs_m": 0.953,
-        "rms_m": 0.624,
-        "n": 78765,
-        "measurement_id": "smooth_offset_only",
-        "label": "Median lidar residual, untrimmed smooth subset, fitted offset removed"
-      },
-      "measurements": {
-        "smooth_offset_only": {
-          "statistics": {
-            "n": 78765,
-            "median_abs_m": 0.19,
-            "p68_abs_m": 0.276,
-            "p95_abs_m": 0.953,
-            "rms_m": 0.624,
-            "percentiles_5_16_50_84_95_m": [
-              -0.305,
-              -0.231,
-              0.014,
-              0.441,
-              0.953
-            ]
-          },
-          "selection": {
-            "n": 78765,
-            "surface_cells": 155393,
-            "smooth_cells": 78765,
-            "share_of_surface": 0.5068761141106742,
-            "share_of_smooth": 1,
-            "excluded_from_surface": 76628,
-            "excluded_from_smooth": 0,
-            "residual_limit_m": null,
-            "residual_operator": null,
-            "residual_domain": null
-          }
-        },
-        "smooth_residual_lt_1m": {
-          "statistics": {
-            "n": 75447,
-            "median_abs_m": 0.182,
-            "p68_abs_m": 0.262,
-            "p95_abs_m": 0.689,
-            "rms_m": 0.307,
-            "percentiles_5_16_50_84_95_m": [
-              -0.306,
-              -0.236,
-              0,
-              0.342,
-              0.689
-            ]
-          },
-          "selection": {
-            "n": 75447,
-            "surface_cells": 155393,
-            "smooth_cells": 78765,
-            "share_of_surface": 0.48552380094341446,
-            "share_of_smooth": 0.9578746905351362,
-            "excluded_from_surface": 79946,
-            "excluded_from_smooth": 3318,
-            "residual_limit_m": 1,
-            "residual_operator": "<",
-            "residual_domain": "after_fitted_constant_offset"
-          }
-        },
-        "smooth_plane_adjusted_residual_lt_1m": {
-          "statistics": {
-            "n": 75039,
-            "median_abs_m": 0.131,
-            "p68_abs_m": 0.189,
-            "p95_abs_m": 0.52,
-            "rms_m": 0.243,
-            "percentiles_5_16_50_84_95_m": [
-              -0.24,
-              -0.194,
-              -0.072,
-              0.172,
-              0.514
-            ]
-          },
-          "selection": {
-            "n": 75039,
-            "surface_cells": 155393,
-            "smooth_cells": 78765,
-            "share_of_surface": 0.4828982000476212,
-            "share_of_smooth": 0.952694724814321,
-            "excluded_from_surface": 80354,
-            "excluded_from_smooth": 3726,
-            "residual_limit_m": 1,
-            "residual_operator": "<",
-            "residual_domain": "after_fitted_constant_offset_and_plane"
-          }
-        }
-      },
-      "absolute_vertical_accuracy_measured": false,
-      "qualification": [
-        "The primary summary contains every selected smooth cell without residual trimming.",
-        "The fitted constant offset absorbs datum difference and constant bias.",
-        "The offset estimator itself uses three median refinements with a residual filter.",
-        "Surface coverage is selected cell count, not independently classified ground area.",
-        "Flat roofs and vegetation can satisfy the smoothness rule.",
-        "Retained image-derived model geometry and raw comparison records were unchanged."
+      "passed": true,
+      "limits": [
+        "Two virtual cameras share fixed pinhole intrinsics and nadir orientation. Separate offsets and altitudes create distinct overlapping traversals.",
+        "Joint COLMAP uses imagery from both cameras. The per-source transfer holds out the other camera's station coordinates from the alignment fit, not its images.",
+        "Withheld renderer truth assesses vertical surface error for a static heightfield. Mixed optics, moving objects, hidden surfaces and real-camera accuracy remain untested."
       ]
     },
-    "native_static_survey_preparation": {
-      "schema": "civilian-survey-native-client-qualification-v1",
-      "observed_utc": "2026-12-01T09:49:20.961823+00:00",
-      "status": "blocked_eula_acceptance",
-      "scope": "one completed static civilian survey file in the unmodified native ATAK-CIV SDK application",
-      "client": {
-        "name": "ATAK-CIV",
-        "version": "5.5.1.8 (7f381e4d)",
-        "variant": "APK distributed in official 5.5.1.8 SDK",
-        "package": "com.atakmap.app.civ",
-        "apk_sha256": "cbb51757d8adaa5c24186d17153472c7a6df40f3c923aa9b5d8f3c69f748d007"
+    "retained_webm": {
+      "schema": "tengwaross-retained-webm-evidence-v1",
+      "status": "passed",
+      "sha256": "b44333028b0ce0d3258117db8e0318946d6f7150b04aba9f1fa3974e734c3d6f",
+      "bytes": 71457,
+      "recording_id": "recording-1c459c01b5b4469497a7cfbf9ffde0ba",
+      "source_frames": 2,
+      "source_frame_digests_verified": true,
+      "complete_decode": true,
+      "native_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp8",
+            "width": 640,
+            "height": 360,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "0/0",
+            "nb_read_frames": "47"
+          }
+        ]
       },
-      "environment": {
-        "platform": "official Android 11 x86_64 emulator",
-        "android_api": 30,
-        "emulator_version": "37.3.10",
-        "graphics": "Google SwiftShader",
-        "vm_acceleration": "KVM",
-        "container_network": "none",
-        "cpu_limit": 4,
-        "container_memory_gib": 8,
-        "guest_memory_gib": 4,
-        "host_groups_or_services_changed": false,
-        "real_device_used": false
-      },
-      "checks": {
-        "official_apk_download_hash_verified": true,
-        "android_booted": true,
-        "native_apk_installed": true,
-        "native_first_launch_ui_observed": true,
-        "network_isolated": true,
-        "reset_to_unaccepted_eula_screen_verified": true,
-        "static_export_created": true,
-        "owned_emulator_stopped": true
-      },
-      "unqualified": {
-        "native_survey_import": "not attempted",
-        "native_marker_rendering": "not attempted",
-        "native_coordinates_and_identity": "not checked",
-        "native_mesh_display": "not checked",
-        "WinTAK": "not tested"
-      },
-      "result_input": {
-        "schema": "civilian-survey-static-export-v1",
-        "uid": "tengwaross-survey-civil-site-survey-20261201-r02",
-        "label": "SIMULATED civilian survey | civil-site-survey-20261201-r02",
-        "result": {
-          "schema": "civilian-survey-static-import-v1",
-          "result_id": "civil-site-survey-20261201-r02",
-          "status": "completed",
-          "simulation": true,
-          "latitude": 38.7880489,
-          "longitude": -99.9663742,
-          "hae": null,
-          "height_datum": "simulator mean sea level; local model uses metres above launch",
-          "image_count": 50,
-          "registered_cameras": 50,
-          "mesh_vertices": 43682,
-          "mesh_faces": 86832,
-          "manifest_sha256": "a4d0aa015b2590360e80214fa34c0d2c76a0cfa9e0773847b9fa3b436e02fcca",
-          "model_sha256": "5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62",
-          "limitations": [
-            "Synthetic ray-traced photographs of a small static civilian site",
-            "Known calibrated ideal pinhole lens and stabilized nadir gimbal",
-            "Dense 3D cloud converted to a 2.5D surface mesh; hidden surfaces and interiors absent",
-            "Simulation validation is not real-camera accuracy"
-          ],
-          "qualification_scope": "static completed civilian survey marker and provenance"
-        },
-        "cot_sha256": "fed3930bca532b42fe6bf39dc0d8325d878f44c84cc38f47d4fc0b8ac24575d6",
-        "event_time": "2026-12-01T09:44:04.689Z",
-        "event_stale": "2026-12-31T09:44:04.689Z"
-      },
-      "licence_action_history": [
-        {
-          "action": "agreement viewed",
-          "evidence": "eula.xml and eula.png retained on native host"
-        },
-        {
-          "action": "I agree clicked",
-          "time_window_utc": [
-            "2026-12-01T09:42:47.581Z",
-            "2026-12-01T09:42:51.388Z"
-          ],
-          "confirmation": "File System Access Changes screen followed",
-          "subsequent_survey_import": false
-        },
-        {
-          "action": "app stopped; only empty task-owned app data reset",
-          "observed_utc": "2026-12-01T09:45:41.761Z",
-          "data_present": "no survey, credentials or user data",
-          "history_erased": false
-        },
-        {
-          "action": "unaccepted EULA Acceptance screen observed",
-          "observed_utc": "2026-12-01T09:45:45.039918+00:00",
-          "accepted_again": false
-        }
-      ],
-      "remaining_gate": "User decision on the TAK Software License Agreement before further native-client use. Resetting local app state does not erase or reverse the recorded earlier click.",
-      "evidence_sha256": {
-        "eula.xml": "f4f4f5368e080e9dc54b1e1fd1adb95e74d74fdb135394838094b4d1b86a5185",
-        "eula.png": "9ac70686297aecd55cedaa88b37aaca7b9101d282916c8a5775a4d03054d41d3",
-        "eula.txt": "8f4bc89fb8c343b3366e55a0a76cb6d7ffe4ff6452f6475178812a33a44481a2",
-        "eula-reset.xml": "7557f95866fa82f759bc32eb51f37bca752ad5dbb030c25db7a0ddfe3e4495d5",
-        "eula-reset.png": "e96702e585989cad2cc9b43a691985ed96e36dcc1ba58ab72d325a8e539e36ee",
-        "eula-reset-action.json": "6ca0269e45c489c328250c0ad1723d3ce0bac2572f7e70fe0eada366ca27adc6"
-      },
-      "screenshots_exported": false,
-      "runtime_terminal_state": "stopped",
-      "exporter_validation": {
-        "tests_passed": 5,
-        "tests_failed": 0,
-        "syntax_modules": [
-          "static_survey.py",
-          "emulator_setup.py"
-        ],
-        "native_import_exercised": false
+      "decoded_timing": {
+        "frames": 47,
+        "first_pts_s": 0.0,
+        "last_pts_s": 4.598,
+        "median_interval_s": 0.10000000000000009,
+        "minimum_interval_s": 0.05800000000000005,
+        "maximum_interval_s": 0.14100000000000001,
+        "observed_mean_fps": 10.004349717268378,
+        "requested_canvas_fps": 10,
+        "container_nominal_r_frame_rate": "30/1",
+        "boundary": "Media timestamps measure the encoded cadence; nominal container rate and requested canvas rate are retained separately."
       }
-    },
-    "release_launcher": {
-      "schema": "tengwaross-launcher-qa-v1",
-      "revision": "bind-probe-and-windows-exclusive-server",
-      "status": "passed",
-      "platform": {
-        "system": "Linux",
-        "machine": "x86_64",
-        "python": "3.14.4"
-      },
-      "launcher_sha256": "ddcc83cd1f84fd2ddc0e75fdf3cfbac255bc21a22532926581d1399c8aff9e91",
-      "qa_script_sha256": "00b1e03218f0a7be33d27402098eca92dd9a38d8733fb1c35e2fb202f08f7df2",
-      "frozen_sha256": {
-        "serve_workspace.py": "2c9c548ff47cec03a9546c19b3610bdc36872f9b02604a3afb9b426ec4a8e549",
-        "workspace/index.html": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83",
-        "workspace/index.project.json": "6d1d1a0390c2b4facecb4e6ebc24f8ce00821042267e0a808d5781145c6a3fef"
-      },
-      "frozen_files_unchanged": true,
-      "tests": [
-        {
-          "name": "occupied_port_different_state",
-          "status": "passed",
-          "launcher_exit": 2,
-          "existing_server_preserved": true,
-          "requested_state_created": false
-        },
-        {
-          "name": "own_start_and_child_only_shutdown",
-          "status": "passed",
-          "post_bind_stdout_preceded_ready": true,
-          "port_closed_after_stop": true,
-          "launcher_exit": 0
-        },
-        {
-          "name": "same_port_race_after_preflight",
-          "status": "passed",
-          "both_children_started_before_bind": true,
-          "successful_launchers": 1,
-          "loser_exit": 1,
-          "loser_did_not_claim_ready": true,
-          "winner_preserved": true
-        },
-        {
-          "name": "nonzero_child_exit_propagated",
-          "status": "passed",
-          "child_exit": 7,
-          "launcher_exit": 7
-        }
-      ],
-      "execution": "Actual launcher and loopback server subprocesses with a minimal static survey fixture. Race/exit cases wrap unchanged server bytes solely to control scheduling and exit status.",
-      "browser_started": false,
-      "scope": "Launcher acceptance on the recorded platform; Windows command wrapper was source-reviewed separately."
-    },
-    "windows_launcher": {
-      "schema": "civilian-windows-launcher-qa-v1",
-      "status": "passed",
-      "started_utc": "2026-12-01T10:45:12.691027+00:00",
-      "finished_utc": "2026-12-01T10:45:19.165261+00:00",
-      "scope": "Actual Windows launcher/server startup, exclusive socket ownership, competing launches and Ctrl+C shutdown.",
-      "platform": {
-        "system": "Windows",
-        "python": "3.13.15",
-        "interactive_desktop": true
-      },
-      "source_hashes": {
-        "launch_workspace.py": "ddcc83cd1f84fd2ddc0e75fdf3cfbac255bc21a22532926581d1399c8aff9e91",
-        "survey_view/serve_workspace.py": "2c9c548ff47cec03a9546c19b3610bdc36872f9b02604a3afb9b426ec4a8e549",
-        "workspace/index.html": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83"
-      },
-      "checks": [
-        {
-          "name": "Candidate regression runs in active desktop session",
-          "pass": true
-        },
-        {
-          "name": "Exact candidate source and frozen HTML bytes verify",
-          "pass": true
-        },
-        {
-          "name": "Exact previously failing port is initially available",
-          "pass": true
-        },
-        {
-          "name": "User default state is absent before isolated regression",
-          "pass": true
-        },
-        {
-          "name": "Actual candidate starts on closed Windows port 8931",
-          "pass": true
-        },
-        {
-          "name": "Candidate backend serves exact frozen HTML",
-          "pass": true
-        },
-        {
-          "name": "Isolated candidate state is clean with both source layers",
-          "pass": true
-        },
-        {
-          "name": "Running candidate rejects a duplicate SO_REUSEADDR bind",
-          "pass": true,
-          "detail": {
-            "winerror": 10013
-          }
-        },
-        {
-          "name": "Occupied-port launcher refuses without creating another state",
-          "pass": true,
-          "detail": {
-            "exit_code": 2
-          }
-        },
-        {
-          "name": "Occupied-port refusal preserves original backend identity and state",
-          "pass": true
-        },
-        {
-          "name": "Ctrl+C exits the packaged launcher and releases its child listener",
-          "pass": true,
-          "detail": {
-            "launcher_exit": 0
-          }
-        },
-        {
-          "name": "Concurrent launchers start before first bind confirmation",
-          "pass": true
-        },
-        {
-          "name": "Concurrent same-port launch admits exactly one owner",
-          "pass": true,
-          "detail": {
-            "live_count": 1,
-            "rejected_count": 1
-          }
-        },
-        {
-          "name": "Concurrent winner serves the clean expected project",
-          "pass": true
-        },
-        {
-          "name": "Concurrent winner stops cleanly and releases the exact port",
-          "pass": true
-        },
-        {
-          "name": "User default state remains untouched throughout regression",
-          "pass": true
-        }
-      ],
-      "passed": 16,
-      "failed": 0,
-      "port_released_after_cleanup": true,
-      "evidence_boundary": "Portable summary of retained native process/session receipt; native paths, process IDs and session identifiers are omitted."
     }
   },
-  "boundaries": [
-    "All reported runs identify their input, source and runtime boundary; no aggregate test count establishes full advertised parity.",
-    "The shared service binds to loopback and was tested with independent clients on one computer.",
-    "The reconstructed surfaces are 2.5D heightfields; hidden interiors, undersides and overhangs remain outside that representation.",
-    "Real-photo measurements describe a retained public dataset; the public camera fixture and historical simulated layer are separate results.",
-    "Emulated WebXR qualifies software integration and input behavior, not a physical headset or its performance.",
-    "Native ATAK installed and reached the vendor agreement; completed-survey import and rendering remain unqualified.",
-    "The receiving QA archive predates final documentation and qualification packaging; the recorded application hash and production source hashes bind the tested runtime.",
-    "Final archive file identities and public Git tree are recorded and independently verified by BUNDLE-MANIFEST.json.",
-    "Earlier desktop/XR evidence retains its exact original source hashes. The later Windows receiving run qualifies the revised backend socket setup against the unchanged HTML; current qualified source hashes are listed separately."
-  ],
-  "qualified_source_sha256": {
-    "survey_view/build.py": "69cd029ae5f84e0db6109551334827d9decd82315beb600965ef3b8e01a1fced",
-    "survey_view/viewer.html": "8374b2c71fc1a913d0d099024816d449f8cd260707236163d98bb270201a9654",
-    "survey_view/workspace.js": "f0239e859fe46b47e0289c135f2e016c5d1bb432820b83c20944e59a405738d0",
-    "survey_view/serve_workspace.py": "2c9c548ff47cec03a9546c19b3610bdc36872f9b02604a3afb9b426ec4a8e549",
-    "survey_view/qa.py": "c32f8e2239bf412a52d60742fb4ad8d65af5fd7a340ab5fc38ed99656a345b68",
-    "survey_view/qa_workspace.py": "86e7c387dd787119ebf0223b9432f70aa327f1bb239fd25e8c0ac64bee7719ec",
-    "survey_view/qa_xr.py": "6161a74cbefd0680044080a4e57ad2566336424044104744633cece29fab34c3",
-    "launch_workspace.py": "ddcc83cd1f84fd2ddc0e75fdf3cfbac255bc21a22532926581d1399c8aff9e91"
-  },
-  "qualification_history": [
+  "workstreams": [
     {
-      "status": "superseded_release_candidate",
-      "application_sha256": "b5f0519b1c813d7ed39a4a8d818116e9a0afb3873f1bf93314bc2c0bac060b83",
-      "archive_sha256": "1b95df67a194b2f8d736db79721dad6fd72e1b5dbdcc99be33fd8e54d26f316d",
-      "launcher_sha256": "6a44c230a999b1f5751be1f9b24792528a993380e6f829ff0e89f07f98fd330c",
-      "server_sha256": "d676a0a97d2eb1c404d01aa1e324b67c8736fbbadcb5d4b5621d19e492a5f5e8",
-      "receiving_failure": "A connection probe timed out on an unused Windows loopback port; the launcher exited before starting the server.",
-      "additional_finding": "Windows address reuse allowed two sockets to bind and listen on the same endpoint.",
-      "correction": "Bind-based launcher preflight and exclusive binding on the actual Windows server socket; actual child startup confirmation retained.",
-      "original_receipts_retained": true,
-      "public_publication_performed": false
+      "id": 1,
+      "name": "Shared live 3D application",
+      "qualified": "Two independent computers share three survey layer identities, a peer-authored annotation, one recovered inspection finding and exact frame bytes. IWER renders the same recovered session in two views."
+    },
+    {
+      "id": 2,
+      "name": "Camera and video workflow",
+      "qualified": "Procedural site and marine imagery, native ROS 2 mono8 sample transport, live shared viewing, retained frames, new post-approval inspection captures and source-bound WebM recording/playback."
+    },
+    {
+      "id": 3,
+      "name": "Machine interfaces",
+      "qualified": "Native PX4, ArduPilot, ArduSub and ROS 2 receive paths forward into the same session. The named vendor list for this edition contains Skydio; its documented schema passes local fixtures.",
+      "remaining": "Authenticated Skydio Cloud exchange remains unqualified; the two official public-demo connections opened and returned zero samples."
+    },
+    {
+      "id": 4,
+      "name": "Sensor inputs",
+      "qualified": "Synthetic AIS, radar, ADS-B and static TAK/CoT records enter the common scene through the documented bounded schemas.",
+      "boundary": "Selected single-fragment AIS reports and a custom range/bearing radar interface, rather than complete AIS or ASTERIX implementations."
+    },
+    {
+      "id": 5,
+      "name": "Reconstruction coverage",
+      "qualified": "A single reconstruction jointly solves two distinct simulated 25-photo camera traversals and passes thirteen geometric/source checks; earlier real-photo evidence is retained.",
+      "remaining": "Mixed optics, moving objects and broader real-camera robustness remain unmeasured; the height-field representation retains its stated limits."
+    },
+    {
+      "id": 6,
+      "name": "Assistant behavior",
+      "qualified": "Civilian requests, target ambiguity and contradictions, review/approval, cancellation, fresh capture, source-specific findings and history queries.",
+      "remaining": "The constrained domain behavior does not qualify arbitrary natural-language or general image-understanding requests."
+    },
+    {
+      "id": 7,
+      "name": "Thermal and marine inspection",
+      "qualified": "Site heat/thermal findings and marina hull, pier and cable inspection flows use the same application, positions, retained images and findings.",
+      "boundary": "Procedural imagery and simulated measurement values; no new field or thermographic calibration claim."
+    },
+    {
+      "id": 8,
+      "name": "Integrated release and acceptance",
+      "qualified": "One portable application and public source tree, exact-file bundle verifier, actual-service acceptance, browser/native recipes and the evidence archive.",
+      "publication": "Remote commit, release assets and receiving installation are verified after this frozen artifact is produced."
     }
+  ],
+  "claim_specific_limits": {
+    "named_vendor_cloud": {
+      "provider": "Skydio",
+      "schema_fixture": "qualified",
+      "public_demo_attempts": 2,
+      "messages_received": 0,
+      "authenticated_exchange": "unqualified"
+    },
+    "lattice_service_exchange": "No accepted exchange with a Lattice instance.",
+    "software_origin_self_certification": "No equivalent supported declaration.",
+    "comparative_performance": "No equivalent-input competitor benchmark; observed local counts establish no comparative superiority."
+  },
+  "retained_prior_release": {
+    "tag": "v0.1.0-civilian",
+    "public_commit": "637b795d41c9f65ab33bd064cdeb65e783a9bf20",
+    "qualification": "QUALIFICATION-0.1.0.json",
+    "native_static_record": "https://github.com/BigBirdReturns/TengwarOSS/releases/download/v0.1.0-civilian/NATIVE-STATIC-QUALIFICATION.json"
+  },
+  "limits": [
+    "The shared service accepts simulation-labelled records and client-reported actor/source labels; those declarations do not attest physical equipment identity.",
+    "The native firmware receive harness negotiates telemetry while the simulators remain unarmed. The published application does not command real aircraft.",
+    "Reported geographic heights retain their original datum. The 3D view uses a declared reference plane when a common vertical datum is unavailable.",
+    "The independent-computer test uses a private LAN. Physical devices, WAN scale and production availability have no new qualification.",
+    "IWER supplies headset emulation in the qualification environment; the release uses the standard browser WebXR path.",
+    "Native ATAK static import and prerecorded playback retain their historical evidence. The new live workspace does not imply a native ATAK mesh or live TAK video result.",
+    "The source contains complete reproduction recipes; separately installed native tools and scientific dependencies retain their own version and licence boundaries."
   ]
 }

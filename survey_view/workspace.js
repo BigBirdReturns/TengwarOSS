@@ -6,16 +6,75 @@ const fmt=(n,d=1)=>typeof n==="number"&&Number.isFinite(n)?n.toFixed(d):"unknown
 const compact=n=>Number(n).toLocaleString();
 const finite=n=>typeof n==="number"&&Number.isFinite(n);
 const utf8=new TextEncoder();
-const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",typeof data==="string"?utf8.encode(data):data))).map(x=>x.toString(16).padStart(2,"0")).join("");
-const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+const SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+const rotr=(word,n)=>(word>>>n)|(word<<(32-n));
+function sha256(bytes){
+    // FIPS 180-4 SHA-256 for LAN HTTP, where browsers withhold SubtleCrypto.
+    const state=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const words=new Uint32Array(64),padded=new Uint8Array(Math.ceil((bytes.length+9)/64)*64);
+    padded.set(bytes);padded[bytes.length]=128;
+    const source=new DataView(padded.buffer),bits=bytes.length*8;
+    source.setUint32(padded.length-8,Math.floor(bits/4294967296));
+    source.setUint32(padded.length-4,bits);
+    for(let offset=0;offset<padded.length;offset+=64){
+        for(let index=0;index<16;index++)words[index]=source.getUint32(offset+4*index);
+        for(let index=16;index<64;index++){
+            const a=words[index-15],b=words[index-2];
+            words[index]=(rotr(a,7)^rotr(a,18)^(a>>>3))+words[index-16]+(rotr(b,17)^rotr(b,19)^(b>>>10))+words[index-7];
+        }
+        let [a,b,c,d,e,f,g,h]=state;
+        for(let index=0;index<64;index++){
+            const first=(h+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+SHA256_K[index]+words[index])|0;
+            const second=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))|0;
+            h=g;g=f;f=e;e=(d+first)|0;d=c;c=b;b=a;a=(first+second)|0;
+        }
+        state[0]+=a;state[1]+=b;state[2]+=c;state[3]+=d;state[4]+=e;state[5]+=f;state[6]+=g;state[7]+=h;
+    }
+    return Array.from(state,x=>x.toString(16).padStart(8,"0")).join("");
+}
+async function hash(data){
+    const bytes=typeof data==="string"?utf8.encode(data):new Uint8Array(data);
+    if(!globalThis.crypto?.subtle)return sha256(bytes);
+    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+}
+const uid=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
 const sharedRequested=new URLSearchParams(location.search).get("shared")==="1"&&location.protocol.startsWith("http");
 let project=embedded, shared=false, connected=false, dirty=false, saving=false, polling=false, db=null;
 const storageKey="survey-workspace:"+embedded.project_id;
+const accessKey=storageKey+":session-access";
+let accessToken="";
+function saveAccessToken(value){
+    accessToken=value;
+    try{if(value)sessionStorage.setItem(accessKey,value);else sessionStorage.removeItem(accessKey);}catch(_){}
+}
+if(sharedRequested){
+    try{accessToken=sessionStorage.getItem(accessKey)||"";}catch(_){}
+    const fragment=new URLSearchParams(location.hash.slice(1));
+    if(fragment.has("token")){
+        saveAccessToken(fragment.get("token"));
+        fragment.delete("token");
+        history.replaceState(null,"",location.pathname+location.search+(fragment.size?"#"+fragment:""));
+    }
+}
+function apiFetch(path,options={}){
+    const headers=new Headers(options.headers);
+    if(accessToken)headers.set("Authorization","Bearer "+accessToken);
+    return fetch(path,{...options,headers});
+}
 const layers=new Map();
 let active=null, selected=0, theta=.78,phi=.92,radius=100,target=new THREE.Vector3(),drag=null,mouseMoved=0;
 let renderCount=0,ready=false,draft=null,editVersion=0,selectedNote=null,annotateArmed=false,conflict=false;
 let xrSupported=false,xrActive=false,xrSession=null,xrFrames=0,xrViews=0,xrStarts=0,xrEnds=0,xrPose=null;
-let photoTexture=null,baseImage=null,mapBounds=null;
+let photoTexture=null,livePhotoTexture=null,xrLiveFrame=null,baseImage=null,mapBounds=null;
 
 function message(text,bad=false){$("message").textContent=text;$("message").style.color=bad?"#ffaaa0":"#ffd480";}
 function updateSync(){
@@ -124,7 +183,7 @@ function reframe(){
         const columns=own.axes.map(a=>new THREE.Vector3(...base.axes.map(b=>a.dot(b))));
         const pos=own.p.sub(base.p),p=new THREE.Vector3(...base.axes.map(a=>pos.dot(a)));
         l.group.matrix.makeBasis(...columns);l.group.matrix.setPosition(p);l.group.matrixAutoUpdate=false;
-        l.group.visible=l.visible;
+        l.group.visible=l.visible&&!live.hideStatic();
     }
 }
 let renderer;
@@ -160,7 +219,15 @@ function construct(l){
 }
 function fitRadius(bounds){const s=bounds.getSize(new THREE.Vector3()),half=s.length()/2,fov=Math.min(camera.fov*Math.PI/180,2*Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect));return half/Math.sin(fov/2)*1.08;}
 function updateCam(){if(!active||xrActive)return;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);camera.updateMatrixWorld();render();}
-function home(){if(!active)return;theta=.78;phi=.92;target.copy(active.fullBox.getCenter(new THREE.Vector3()));radius=fitRadius(active.fullBox);updateCam();}
+function displayBounds(){return live.active()&&live.bounds()||active?.fullBox;}
+function home(){const bounds=displayBounds();if(!bounds)return;theta=.78;phi=.92;target.copy(bounds.getCenter(new THREE.Vector3()));radius=fitRadius(bounds);updateCam();}
+function fitLiveScene(){if(xrActive){placeTable();live.onXR();}else home();}
+function locateLivePoint(point,bounds){
+    if(xrActive)return;
+    target.copy(point);
+    radius=Math.min(radius,Math.max(10,fitRadius(bounds||active.fullBox)*.42));
+    updateCam();
+}
 function resize(){if(xrActive)return;const r=$("view").getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();updateCam();}
 new ResizeObserver(resize).observe($("view"));
 function screenshotPoint(){
@@ -176,9 +243,9 @@ function snapshot(){
     window.SURVEY_VIEW={ready,selected,activeLayer:active.id,view:{theta,phi,radius,target:target.toArray()},surface:active.surface.visible,points:active.cloud.visible,cameras:active.flight.visible,
         frames:active.model.cameras.length,vertices:active.model.vertices.length,faces:active.model.faces.length,renderCount,
         layers:Array.from(layers.values(),l=>({id:l.id,result_id:l.bundle.source.result_id,visible:l.visible,origin:l.model.origin,model_sha256:l.bundle.source.model_sha256,manifest_sha256:l.bundle.source.manifest_sha256})),
-        annotations:project.annotations,selectedNote,draft:!!draft,conflict,projectVersion:project.version,shared,connected,dirty,scene:scene.uuid,geometry:active.geo.uuid,
+        annotations:project.annotations,selectedNote,draft:!!draft,conflict,projectVersion:project.version,shared,connected,dirty,scene:scene.uuid,geometry:active.geo.uuid,live:live.inspect(),
         surfaceProbe:xrActive?null:screenshotPoint(),
-        xr:{supported:xrSupported,active:xrActive,frames:xrFrames,views:xrViews,starts:xrStarts,ends:xrEnds,pose:xrPose,referenceSpace:"local-floor",tableScale:world.scale.x},
+        xr:{supported:xrSupported,active:xrActive,frames:xrFrames,views:xrViews,starts:xrStarts,ends:xrEnds,pose:xrPose,referenceSpace:"local-floor",tableScale:world.scale.x,liveFrame:xrLiveFrame},
         renderer:{version:THREE.REVISION,context:gl.constructor.name,name:dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):"unexposed",width:renderer.domElement.width,height:renderer.domElement.height,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,points:renderer.info.render.points}};
 }
 function render(){
@@ -267,6 +334,10 @@ function select(i,scroll){
     if(!active)return;const C=active.model.cameras;if(!C[i])return;selected=i;const c=C[i];
     $("photo").src=imageOf(c);$("photoTitle").textContent="Photograph "+String(i+1).padStart(2,"0")+" / "+C.length;
     $("photoTime").textContent=finite(c.t)?"Flight +"+fmt(c.t)+" s":"Time unavailable";$("photoTime").title="Elapsed seconds from the recorded flight capture start";
+    const cameraSource=[c.camera_id,c.camera_frame].filter(Boolean).join(" · ");
+    $("photoCameraSource").hidden=!cameraSource;
+    $("photoCameraSource").textContent=cameraSource;
+    $("photoCameraSource").title=[Number.isInteger(c.source_record_index)?"Source record "+c.source_record_index:"",c.image_sha256?"Source image SHA-256 "+c.image_sha256:""].filter(Boolean).join(" · ");
     $("camLat").textContent=fmt(c.lat,6)+"°";$("camLon").textContent=fmt(c.lon,6)+"°";$("camAlt").textContent=fmt(c.rel_alt??c.z)+" m";$("camLocal").textContent=fmt(c.x)+" / "+fmt(c.y)+" m";
     thumbs.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));active.pickables.forEach((p,j)=>{p.material=j===i?selectedMat:camMat;p.scale.setScalar(j===i?1.75:1);});
     active.rayLine.geometry.dispose();active.rayLine.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(c.x,c.z,-c.y),new THREE.Vector3(c.x,active.box.min.y,-c.y)]);active.rayLine.computeLineDistances();
@@ -309,7 +380,7 @@ function inspectNote(id){
     updateTextPanel(xrNote,noteText(a));xrNote.visible=xrActive;message("Selected annotation: "+a.label);render();
 }
 async function request(path,method,body,version=project.version){
-    const response=await fetch(path,{method,cache:"no-store",headers:{"Content-Type":"application/json","If-Match":'"'+version+'"'},body:JSON.stringify(body)});
+    const response=await apiFetch(path,{method,cache:"no-store",headers:{"Content-Type":"application/json","If-Match":'"'+version+'"'},body:JSON.stringify(body)});
     const payload=await response.json();
     if(response.status===409){await applyState(payload.current);conflict=true;$("rebaseNote").hidden=false;snapshot();throw Error("Another client saved a newer version. Your draft is retained. Review current state, then choose “Use current version” to retry.");}
     if(!response.ok)throw Error(payload.error||"Workspace write failed");
@@ -334,15 +405,18 @@ $("rebaseNote").onclick=()=>{editVersion=project.version;conflict=false;$("rebas
 async function applyState(state){
     if(state.schema!=="survey-workspace-state-v1"||!Number.isInteger(state.version)||!Array.isArray(state.layers)||state.project_id!==embedded.project_id)throw Error("Invalid server state or wrong project identity");
     if(state.version<project.version)return;
-    for(const source of state.layers){if(!layers.has(source.id)){const r=await fetch("/api/layers/"+encodeURIComponent(source.id),{cache:"no-store"});if(!r.ok)throw Error("Shared layer unavailable");await ensureLayer(await r.json());}}
+    for(const source of state.layers){if(!layers.has(source.id)){const r=await apiFetch("/api/layers/"+encodeURIComponent(source.id),{cache:"no-store"});if(!r.ok)throw Error("Shared layer unavailable");await ensureLayer(await r.json());}}
     if(state.version<project.version)return;
     validNotes(state.annotations,new Set(state.layers.map(x=>x.id)));
     project={...project,project_id:state.project_id,name:state.name,version:state.version,annotations:state.annotations};
     connected=true;drawLayerList();syncNotes();updateSync();
 }
 async function poll(){
-    if(!shared||polling||saving)return;polling=true;
-    try{const response=await fetch("/api/state",{cache:"no-store"});if(!response.ok)throw Error("Shared server unavailable");const state=await response.json();if(state.version!==project.version||!connected)await applyState(state);connected=true;updateSync();}
+    if(!shared||polling||saving||live.waitingForAccess())return;polling=true;
+    try{const response=await apiFetch("/api/state",{cache:"no-store"});if(!response.ok)throw Error("Shared server unavailable");const state=await response.json();
+        if(state.version!==project.version||!connected)await applyState(state);
+        if(!active&&layers.size){focusLayer([...layers.keys()][0]);ready=true;live.render();fitLiveScene();}
+        connected=true;updateSync();}
     catch(e){connected=false;updateSync();snapshot();}
     finally{polling=false;}
 }
@@ -364,27 +438,31 @@ async function importBundle(bundle){
 }
 $("importProject").onclick=()=>$("projectFile").click();
 $("projectFile").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>160*1024*1024)throw Error("Project exceeds 160 MiB import limit");message("Verifying source and image digests…");await importBundle(JSON.parse(await f.text()));}catch(e){error(e);}finally{e.target.value="";}};
-$("exportProject").onclick=()=>downloadText(JSON.stringify(downloadable()),"survey-workspace.project.json");
-$("downloadModel").onclick=()=>downloadText(active.bundle.model_text,"survey-model.json");
-$("downloadManifest").onclick=()=>downloadText(active.bundle.manifest_text,"survey-manifest.json");
+$("exportProject").onclick=()=>{if(active)downloadText(JSON.stringify(downloadable()),"survey-workspace.project.json");};
+$("downloadModel").onclick=()=>{if(active)downloadText(active.bundle.model_text,"survey-model.json");};
+$("downloadManifest").onclick=()=>{if(active)downloadText(active.bundle.manifest_text,"survey-manifest.json");};
 $("home").onclick=home;
-$("top").onclick=()=>{if(!active||xrActive)return;theta=0;phi=.003;target.copy(active.center);radius=Math.max(active.size.x/Math.max(camera.aspect,.2),active.size.z)/(2*Math.tan(camera.fov*Math.PI/360))*1.15;updateCam();};
-$("fit").onclick=()=>{if(!active)return;target.copy(active.fullBox.getCenter(new THREE.Vector3()));radius=fitRadius(active.fullBox);phi=1.02;updateCam();};
-$("surface").onclick=()=>{active.surface.visible=!active.surface.visible;$("surface").setAttribute("aria-pressed",active.surface.visible);render();};
-$("points").onclick=()=>{active.cloud.visible=!active.cloud.visible;$("points").setAttribute("aria-pressed",active.cloud.visible);render();};
-$("cameras").onclick=()=>{active.flight.visible=!active.flight.visible;$("cameras").setAttribute("aria-pressed",active.flight.visible);render();};
+$("top").onclick=()=>{const b=displayBounds();if(!b||xrActive)return;const size=b.getSize(new THREE.Vector3());theta=0;phi=.003;target.copy(b.getCenter(new THREE.Vector3()));radius=Math.max(size.x/Math.max(camera.aspect,.2),size.z)/(2*Math.tan(camera.fov*Math.PI/360))*1.15;updateCam();};
+$("fit").onclick=fitLiveScene;
+$("surface").onclick=()=>{if(!active)return;active.surface.visible=!active.surface.visible;$("surface").setAttribute("aria-pressed",active.surface.visible);render();};
+$("points").onclick=()=>{if(!active)return;active.cloud.visible=!active.cloud.visible;$("points").setAttribute("aria-pressed",active.cloud.visible);render();};
+$("cameras").onclick=()=>{if(!active)return;active.flight.visible=!active.flight.visible;$("cameras").setAttribute("aria-pressed",active.flight.visible);render();};
 const canvas=renderer.domElement;
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
-canvas.addEventListener("pointerdown",e=>{if(xrActive)return;drag={x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey};mouseMoved=0;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointerdown",e=>{if(xrActive||!active)return;drag={x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey};mouseMoved=0;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",e=>{if(!drag||xrActive)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;mouseMoved+=Math.abs(dx)+Math.abs(dy);if(drag.pan){const scale=radius/canvas.clientHeight*.75,right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);target.addScaledVector(right,-dx*scale).addScaledVector(up,dy*scale);}else{theta-=dx*.006;phi=Math.max(.003,Math.min(Math.PI*.485,phi-dy*.006));}drag.x=e.clientX;drag.y=e.clientY;updateCam();});
 canvas.addEventListener("pointerup",e=>{
     if(drag&&mouseMoved<5&&!xrActive){const r=canvas.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
         if(annotateArmed){const hit=rc.intersectObject(active.surface)[0];if(hit){const p=active.group.worldToLocal(hit.point.clone());beginNote([p.x,-p.z,p.y]);}else message("Choose a point on the reconstructed mesh.");}
-        else {const hits=rc.intersectObjects([...active.notePickables,...(active.flight.visible?active.pickables:[])]);if(hits.length){const u=hits[0].object.userData;if(u.kind==="annotation")inspectNote(u.id);else select(u.index,true);}}
+        else {
+            const recorded=live.hideStatic()?[]:[...active.notePickables,...(active.flight.visible?active.pickables:[])];
+            const hit=rc.intersectObjects([...live.pickables(),...recorded])[0];
+            if(hit){const u=hit.object.userData;if(u.live)live.selectMarker(u);else if(u.kind==="annotation")inspectNote(u.id);else select(u.index,true);}
+        }
     }drag=null;
 });
 canvas.addEventListener("pointercancel",()=>drag=null);
-canvas.addEventListener("wheel",e=>{if(!active||xrActive)return;e.preventDefault();radius=Math.max(active.span*.12,Math.min(active.span*15,radius*Math.exp(e.deltaY*.001)));updateCam();},{passive:false});
+canvas.addEventListener("wheel",e=>{if(!active||xrActive)return;e.preventDefault();const span=live.active()&&live.bounds()?.getSize(new THREE.Vector3()).length()||active.span;radius=Math.max(span*.08,Math.min(span*15,radius*Math.exp(e.deltaY*.001)));updateCam();},{passive:false});
 canvas.addEventListener("keydown",e=>{if(!active||xrActive)return;if(e.key==="ArrowLeft")theta-=.1;else if(e.key==="ArrowRight")theta+=.1;else if(e.key==="ArrowUp")phi=Math.max(.003,phi-.08);else if(e.key==="ArrowDown")phi=Math.min(Math.PI*.485,phi+.08);else if(e.key==="+"||e.key==="=")radius*=.9;else if(e.key==="-")radius*=1.1;else if(e.key==="Home"){home();return;}else return;e.preventDefault();updateCam();});
 
 const xrHUD=new THREE.Group();xrHUD.visible=false;scene.add(xrHUD);
@@ -411,17 +489,37 @@ const xrNext=textPanel("Next layer",.52,.17);xrNext.position.set(-.65,1.62,-1.35
 const xrPhoto=new THREE.Mesh(new THREE.PlaneGeometry(.92,.69),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));xrPhoto.position.set(1.65,1.38,-2);xrHUD.add(xrPhoto);
 const xrPhotoLabel=textPanel("Source photograph",.92,.24);xrPhotoLabel.position.set(1.65,.91,-2);
 const controllers=[];
-function updateXRHeader(){if(!active)return;updateTextPanel(xrTitle,active.bundle.source.result_id+"\n"+(active.manifest.simulation===false?"Real photographs":"Simulated photographs")+" · source mesh · table scale 1:"+fmt(active.span/2,0));}
+function updateXRHeader(){
+    if(!active)return;
+    const scale=" · table scale 1:"+fmt(1/world.scale.x,0);
+    if(live.active()){updateTextPanel(xrTitle,$("liveHudTitle").textContent+"\nSimulated live sensors"+scale);return;}
+    updateTextPanel(xrTitle,active.bundle.source.result_id+"\n"+(active.manifest.simulation===false?"Real photographs":"Simulated photographs")+" · source mesh"+scale);
+}
 function updateXRPhoto(){
+    xrLiveFrame=null;
     if(!active)return;const c=active.model.cameras[selected],expected=active.id,index=selected;
     new THREE.TextureLoader().load(imageOf(c),texture=>{
-        if(active.id!==expected||selected!==index){texture.dispose();return;}
+        if(active.id!==expected||selected!==index||live.active()){texture.dispose();return;}
         photoTexture?.dispose();photoTexture=texture;texture.colorSpace=THREE.SRGBColorSpace;xrPhoto.material.map=texture;xrPhoto.material.needsUpdate=true;
-        updateTextPanel(xrPhotoLabel,"Photo "+(index+1)+" / "+active.model.cameras.length+"\n"+(finite(c.t)?"Flight +"+fmt(c.t)+" s":"Recorded viewpoint"));if(xrActive)render();
+        updateTextPanel(xrPhotoLabel,"Photo "+(index+1)+" / "+active.model.cameras.length+"\n"+[c.camera_id,finite(c.t)?"Flight +"+fmt(c.t)+" s":"Recorded viewpoint"].filter(Boolean).join(" · "));if(xrActive)render();
     },undefined,()=>message("Source photograph could not be decoded.",true));
 }
+function showXRLiveFrame(image,label,time,frameId){
+    if(!xrActive)return;
+    xrLiveFrame=frameId;
+    livePhotoTexture?.dispose();livePhotoTexture=new THREE.Texture(image);livePhotoTexture.colorSpace=THREE.SRGBColorSpace;livePhotoTexture.needsUpdate=true;
+    xrPhoto.material.map=livePhotoTexture;xrPhoto.material.needsUpdate=true;
+    updateTextPanel(xrPhotoLabel,label+"\n"+time);
+}
 function placeTable(){
-    if(!active)return;const scale=2/active.span;world.scale.setScalar(scale);world.position.set(-active.center.x*scale,1.05-active.box.min.y*scale,-2-active.center.z*scale);updateXRHeader();updateXRPhoto();
+    if(!active)return;
+    const bounds=live.active()&&live.bounds()||active.box;
+    xrNext.visible=!live.active();
+    const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+    const scale=2/Math.max(size.x,size.z,8);
+    world.scale.setScalar(scale);world.position.set(-center.x*scale,1.05-bounds.min.y*scale,-2-center.z*scale);
+    updateXRHeader();
+    if(live.active())live.onXR();else updateXRPhoto();
 }
 for(let i=0;i<2;i++){
     const controller=renderer.xr.getController(i);controller.visible=false;
@@ -429,11 +527,13 @@ for(let i=0;i<2;i++){
     controller.addEventListener("select",()=>{
         if(!xrActive||!active)return;
         const rotation=new THREE.Matrix4().extractRotation(controller.matrixWorld),rc=new THREE.Raycaster();rc.ray.origin.setFromMatrixPosition(controller.matrixWorld);rc.ray.direction.set(0,0,-1).applyMatrix4(rotation).normalize();
-        const candidates=[xrExit,xrNext,...active.notePickables,...(active.flight.visible?active.pickables:[])];
+        const recorded=live.hideStatic()?[]:[...active.notePickables,...(active.flight.visible?active.pickables:[])];
+        const candidates=[xrExit,...(live.active()?[]:[xrNext]),...live.pickables(),...recorded];
         const hit=rc.intersectObjects(candidates)[0];if(!hit)return;
         const u=hit.object.userData;
         if(u.action==="exit")xrSession?.end();
         else if(u.action==="next"){const ids=[...layers.keys()];focusLayer(ids[(ids.indexOf(active.id)+1)%ids.length]);}
+        else if(u.live)live.selectMarker(u);
         else if(u.kind==="annotation")inspectNote(u.id);
         else if(u.kind==="camera")select(u.index,false);
     });
@@ -452,15 +552,15 @@ async function enterXR(){
         const session=await navigator.xr.requestSession("immersive-vr",{requiredFeatures:["local-floor"]});
         xrSession=session;
         session.addEventListener("end",()=>{
-            xrActive=false;xrSession=null;xrEnds++;world.scale.setScalar(1);world.position.set(0,0,0);xrHUD.visible=false;controllers.forEach(c=>c.visible=false);
+            xrActive=false;xrSession=null;xrLiveFrame=null;xrEnds++;world.scale.setScalar(1);world.position.set(0,0,0);xrHUD.visible=false;controllers.forEach(c=>c.visible=false);
             $("xr").textContent="Enter XR";$("xr").disabled=false;$("xrStatus").textContent="XR session ended. Desktop view restored.";
             setTimeout(()=>{resize();updateCam();},0);
         },{once:true});
         placeTable();xrHUD.visible=true;controllers.forEach(c=>c.visible=true);
         camera.position.set(0,0,0);camera.rotation.set(0,0,0);camera.updateMatrixWorld();
-        await renderer.xr.setSession(session);xrActive=true;xrStarts++;
+        await renderer.xr.setSession(session);xrActive=true;xrStarts++;xrNext.visible=!live.active();live.onXR();
         $("xr").textContent="Exit XR";$("xr").disabled=false;
-        $("xrStatus").textContent="Immersive session · same mesh and annotations · controller selects photos, notes, layers or Exit XR.";
+        $("xrStatus").textContent="Immersive session · same rendered scene · controller selects scene markers or Exit XR.";
         message("WebXR session active. The reconstructed site is displayed at table scale.");
     }catch(e){
         if(xrSession){try{await xrSession.end();}catch(_){}}
@@ -468,7 +568,7 @@ async function enterXR(){
         $("xr").disabled=false;$("xr").textContent="Enter XR";error(e);updateCam();
     }
 }
-$("xr").onclick=()=>enterXR();
+$("xr").onclick=()=>{if(active)enterXR();};
 async function checkXR(){
     try{xrSupported=!!navigator.xr&&await navigator.xr.isSessionSupported("immersive-vr");}
     catch(e){xrSupported=false;}
@@ -476,6 +576,9 @@ async function checkXR(){
     $("xrStatus").textContent=xrSupported?"WebXR immersive session available. Same source geometry at table scale; controller selection.":"Desktop mode. XR needs an immersive-vr capable browser in a secure context. Headset qualification is separate.";
     snapshot();
 }
+const live=createLiveView({world,focusLayer,currentLayer:()=>active,layerById:id=>layers.get(id),reframe,redraw:render,fitScene:()=>{
+    xrNext.visible=!live.active();fitLiveScene();
+},locate:locateLivePoint,getXRActive:()=>xrActive,showXRFrame:showXRLiveFrame,restoreXRPhoto:updateXRPhoto});
 async function boot(){
     try{
         if(embedded.schema!=="survey-workspace-v1"||!Array.isArray(embedded.layers))throw Error("Invalid embedded project");
@@ -483,16 +586,22 @@ async function boot(){
         validNotes(project.annotations,new Set(layers.keys()));
         if(sharedRequested){
             shared=true;
-            try{const r=await fetch("/api/state",{cache:"no-store"});if(!r.ok)throw Error("Shared server unavailable");await applyState(await r.json());}
-            catch(e){connected=false;message("Shared server unavailable. The embedded survey remains viewable; writes are paused.",true);}
+            try{
+                const r=await apiFetch("/api/state",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+                if(!r.ok)throw Error("Shared server unavailable");
+                await applyState(await r.json());
+            }catch(e){connected=false;if(layers.size)message("Shared server unavailable. The embedded survey remains viewable; writes are paused.",true);}
         }else{
             try{db=await openDB();const saved=await dbGet();if(saved&&saved.schema==="survey-workspace-v1"){
                 const savedLayers=[];for(const b of saved.layers)savedLayers.push(await ensureLayer(b));
                 validNotes(saved.annotations,new Set(savedLayers.map(x=>x.id)));project=saved;
             }}catch(e){dirty=true;message("Browser persistence unavailable. Export project preserves your work.",true);}
         }
-        focusLayer([...layers.keys()][0]);ready=true;resize();home();updateSync();await checkXR();
-        if(!shared){try{await persist();}catch(e){message("Browser persistence unavailable. Export project preserves the loaded surveys.",true);}}else setInterval(poll,1500);
+        if(layers.size){focusLayer([...layers.keys()][0]);ready=true;resize();home();}
+        updateSync();
+        if(shared){live.start();setInterval(poll,1500);}
+        await checkXR();
+        if(!shared){try{await persist();}catch(e){message("Browser persistence unavailable. Export project preserves the loaded surveys.",true);}}
         snapshot();
     }catch(e){$("error").style.display="block";$("error").textContent="Workspace could not open: "+e.message;error(e);}
 }

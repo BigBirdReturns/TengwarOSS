@@ -1,0 +1,22 @@
+# Native ArduSub SITL for the synthetic civilian inspection qualification.
+# No hardware device is passed to this image.
+FROM ubuntu:24.04 AS build
+ARG AP_TAG=Sub-4.7.3
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git python3 python3-pip python3-dev python3-setuptools g++ gcc make gawk rsync libtool pkg-config libxml2-dev libxslt1-dev && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --break-system-packages empy==3.3.4 pexpect future lxml pymavlink
+RUN git init /opt/ardupilot && git -C /opt/ardupilot remote add origin https://github.com/ArduPilot/ardupilot.git \
+ && git -C /opt/ardupilot fetch --depth 1 origin "refs/tags/$AP_TAG:refs/tags/$AP_TAG" \
+ && git -C /opt/ardupilot checkout --detach "refs/tags/$AP_TAG" \
+ && git -C /opt/ardupilot submodule update --init --recursive --depth 1 --jobs 4
+RUN cd /opt/ardupilot && git rev-parse HEAD > /ap-commit.txt \
+ && { ./waf configure --board sitl > /build.log 2>&1 && ./waf sub -j4 >> /build.log 2>&1 || { tail -n 80 /build.log; exit 1; }; }
+
+FROM ubuntu:24.04
+ARG AP_TAG=Sub-4.7.3
+COPY --from=build /opt/ardupilot/build/sitl/bin/ardusub /opt/ardupilot/ardusub
+COPY --from=build /opt/ardupilot/Tools/autotest/default_params/sub.parm /opt/ardupilot/sub.parm
+COPY --from=build /opt/ardupilot/COPYING.txt /ap-commit.txt /opt/ardupilot/
+LABEL org.opencontainers.image.source="https://github.com/ArduPilot/ardupilot" org.opencontainers.image.version="$AP_TAG"
+WORKDIR /tmp/ardusub
+CMD ["/opt/ardupilot/ardusub", "--model", "vectored", "--speedup", "1", "--defaults", "/opt/ardupilot/sub.parm"]

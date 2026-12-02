@@ -1,0 +1,24 @@
+# PX4 built from its official release tag, with the simulator that is built into it (SIH: no Gazebo, no display).
+#   docker build -f Dockerfile.px4 -t tengwaross-px4:v1.18.0 .
+FROM ubuntu:24.04 AS build
+ARG PX4_VERSION=v1.18.0
+ARG PX4_COMMIT=935addf1d6bec6e955b155494a52e7eb4b750eb3
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git sudo lsb-release python3 python3-pip python3-venv gnupg wget curl && rm -rf /var/lib/apt/lists/*
+RUN git init /opt/px4 && git -C /opt/px4 remote add origin https://github.com/PX4/PX4-Autopilot.git \
+ && git -C /opt/px4 fetch --depth 1 origin "refs/tags/${PX4_VERSION}:refs/tags/${PX4_VERSION}" \
+ && git -C /opt/px4 checkout --detach "refs/tags/${PX4_VERSION}" \
+ && test "$(git -C /opt/px4 rev-parse HEAD)" = "$PX4_COMMIT" \
+ && git -C /opt/px4 submodule update --init --recursive --depth 1 --jobs 4
+RUN bash /opt/px4/Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools
+RUN cd /opt/px4 && make -j4 px4_sitl_default PYTHON_EXECUTABLE=/usr/bin/python3 > /build.log 2>&1 || { tail -n 80 /build.log; exit 1; }
+
+FROM ubuntu:24.04
+ARG PX4_VERSION=v1.18.0
+ARG PX4_COMMIT=935addf1d6bec6e955b155494a52e7eb4b750eb3
+COPY --from=build /opt/px4/build/px4_sitl_default /opt/px4/build/px4_sitl_default
+COPY --from=build /opt/px4/LICENSE /opt/px4/LICENSE
+LABEL org.opencontainers.image.source="https://github.com/PX4/PX4-Autopilot" org.opencontainers.image.revision="${PX4_COMMIT}" org.opencontainers.image.version="${PX4_VERSION}"
+ENV PX4_SIM_MODEL=sihsim_quadx HEADLESS=1 LANG=C.UTF-8
+WORKDIR /tmp/px4
+CMD ["/opt/px4/build/px4_sitl_default/bin/px4", "-d", "-w", "/tmp/px4", "/opt/px4/build/px4_sitl_default/etc"]

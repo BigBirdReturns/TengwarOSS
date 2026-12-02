@@ -1,6 +1,6 @@
 # Offline native TAK survey import
 
-**Status: `blocked_eula_acceptance`.** The official ATAK-CIV 5.5.1.8 SDK APK installed and reached its native first-launch interface on the official Android 11 x86_64 emulator. Native import, marker rendering, coordinate display and mesh display remain untested. This directory supplies a ready static survey file, an isolated setup recipe and the exact qualification boundary. It does not establish WinTAK or physical-device parity.
+**Status: static marker import and application-reopen persistence qualified in the recorded emulator.** ATAK-CIV 5.5.1.8 (7f381e4d), visibly labelled DEVELOPER BUILD, imported the prepared completed-survey file through its local-file interface, displayed the simulation label and full reconstruction provenance, and retained the marker after normal Quit and reopening. Its decimal-coordinate interface displayed `38.78805, -99.96637`, matching the input rounded to five decimal places. The native import log confirmed UID `tengwaross-survey-civil-site-survey-20261201-r02`. This test used a network-isolated Android 11 emulator. [The continuation receipt](native-files-20261201.json) and [native file notes](NATIVE-FILES.md) record the completed test; `qualification.json` preserves the earlier setup and licence/reset history. Native mesh display, full-precision point-storage inspection, physical handsets and WinTAK remain unqualified.
 
 ## Prepared result
 
@@ -23,11 +23,11 @@ The supplied `example/` is the actual prepared output from the accepted simulate
 | Model SHA-256 | `5cff2e94317d51960d96303ebfd0d24c4f7618eac159ee4de6736b89328cfb62` |
 | Prepared CoT SHA-256 | `fed3930bca532b42fe6bf39dc0d8325d878f44c84cc38f47d4fc0b8ac24575d6` |
 
-These figures describe the accepted input reconstruction. They do not imply that ATAK rendered or imported it. The import file contains a site marker and provenance; the reconstructed mesh remains a separate result artifact. Unknown ellipsoid altitude and uncertainty retain the CoT `9999999.0` sentinel. Simulated mean sea level elevation is never relabelled as ellipsoid height. The supplied event has a 30-day stale interval beginning 2026-12-01; regenerate the export for a later review.
+These figures describe the accepted input reconstruction. The later native test imported its site marker and provenance; ATAK did not render the reconstructed mesh. The import file contains a site marker and provenance; the reconstructed mesh remains a separate result artifact. Unknown ellipsoid altitude and uncertainty retain the CoT `9999999.0` sentinel. Simulated mean sea level elevation is never relabelled as ellipsoid height. The supplied event has a 30-day stale interval beginning 2026-12-01; regenerate the export for a later review.
 
-The static file follows the upstream [CoT import resolver](https://github.com/TAK-Product-Center/atak-civ/blob/5.5.1.8/atak/ATAK/app/src/main/java/com/atakmap/android/importfiles/sort/ImportCotSort.java), including its initial 384-byte `event` / `point` content probe. Actual native import remains a separate acceptance check.
+The static file follows the upstream [CoT import resolver](https://github.com/TAK-Product-Center/atak-civ/blob/5.5.1.8/atak/ATAK/app/src/main/java/com/atakmap/android/importfiles/sort/ImportCotSort.java), including its initial 384-byte `event` / `point` content probe. The dated continuation receipt records the later actual native import.
 
-## Native setup observed
+## Historical setup observation, 09:49 UTC
 
 | Layer | Observation |
 | --- | --- |
@@ -44,7 +44,7 @@ The static file follows the upstream [CoT import resolver](https://github.com/TA
 
 The native first-launch interface presented the **TAK SOFTWARE LICENSE AGREEMENT**. The automated test worker viewed it and clicked **I agree** once, without first obtaining user confirmation, during the 09:42:47–09:42:51 UTC action window on 2026-12-01. No survey, credentials or user data had entered the emulator. Work then stopped at the licence boundary; only the empty task-owned app data was reset, and the native EULA Acceptance screen was observed again. The earlier click remains in the action history. Resetting local app state does not erase that action or purport to reverse a legal agreement.
 
-`qualification.json` records this history explicitly and retains the status `blocked_eula_acceptance`. Full native UI text, screenshots and reset evidence remain on the originating machine; their hashes are recorded without redistributing the screenshots. Further native-client use requires the user's decision on the agreement.
+`qualification.json` records this history explicitly and retains the status `blocked_eula_acceptance`. Full native UI text, screenshots and reset evidence remain on the originating machine; their hashes are recorded without redistributing the screenshots. That historical run stopped at the agreement boundary. The later test used the already licensed image whose authorized acceptance is recorded in the root README; it made no new agreement click.
 
 ## Reproduce setup up to the licence screen
 
@@ -65,7 +65,7 @@ python3 tak_survey/native_client/emulator_setup.py stop /absolute/task-owned/run
 
 The helper verifies the container's owner label before stopping it. It refuses to overwrite a nonempty foreign directory or silently replace an existing container. Installation, boot and native first-launch were exercised in the retained qualification runtime; the portable wrapper preserves that setup and adds an internal two-hour lifetime.
 
-## Checks and remaining acceptance
+## Exporter checks and native acceptance
 
 The five exporter checks pass: exact static identity and provenance, rejection of failed acceptance, rejection of changed model bytes, rejection of a model path outside the result directory and rejection of nonfinite coordinates. Both Python modules compile.
 
@@ -73,7 +73,7 @@ The five exporter checks pass: exact static identity and provenance, rejection o
 python3 -m unittest discover -s tak_survey/native_client -p 'test_*.py' -v
 ```
 
-After the licence decision, the remaining native acceptance is to import the prepared file through the application's supported local-file interface, inspect the exact marker UID and coordinates in the native UI, verify the displayed simulation/provenance label and reopen the application to check persistence. No such import or rendering result is claimed here.
+The subsequent native test completed local-file import, simulation-label and provenance inspection, five-decimal coordinate display, and normal application-reopen persistence. Native UID evidence comes from the import log. The [current observation receipt](native-files-20261201.json) retains the exact field-level limits and links the screenshot/XML digests. The same isolated client also completed a separate prerecorded synthetic H.264 playback check, documented in [NATIVE-FILES.md](NATIVE-FILES.md).
 
 ## Primary sources
 
